@@ -3,9 +3,9 @@ import Navbar from './Navbar';
 import Home from './Home';
 import About from './About';
 import Education from './Education';
+import Skills from './Skills';
 import Experience from './Experience';
 import Certificates from './Certificates';
-import Skills from './Skills';
 import Projects from './Projects';
 import Contact from './Contact';
 import ScrollToTop from './ScrollToTop';
@@ -37,9 +37,9 @@ function App() {
         <Home />
         <About />
         <Education />
-        <Experience />
-         <Certificates />
         <Skills />
+        <Experience />
+        <Certificates />
         <Projects />
         <Contact />
       </main>

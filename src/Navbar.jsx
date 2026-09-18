@@ -8,9 +8,9 @@ function Navbar({ toggleTheme, theme }) {
     ['home', 'Home'],
     ['about', 'About'],
     ['education', 'Education'],
+    ['skills', 'Skills'],
     ['experience', 'Experience'],
     ['certificates', 'Certificates'],
-    ['skills', 'Skills'],
     ['projects', 'Projects'],
     ['contact', 'Contact'],
   ];
