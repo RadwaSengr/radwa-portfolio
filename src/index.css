@@ -492,7 +492,37 @@ a.btn-outline-primary:hover {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.project-media--contain {
+  background-color: #0f172a;
+}
+
+.project-media--contain img {
+  object-fit: contain;
+}
+
+.surface-card--interactive:hover .project-media img {
+  transform: scale(1.03);
+}
+
+.dialog-preview-media {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background-color: #0f172a;
+  margin-bottom: 1.25rem;
+}
+
+.dialog-preview-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
 }
 
 .project-media--placeholder {

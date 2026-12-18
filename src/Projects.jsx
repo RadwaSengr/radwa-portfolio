@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import breastCancerImg from './assets/breast-cancer.jpg';
+import terhalPreview from './assets/projects/terhal-preview.jpg';
 import sakinaImg from './assets/sakina.jpg';
 import wonderlandImg from './assets/wonderland.jpg';
 
@@ -47,8 +48,10 @@ const PROJECTS = [
     tech: ['React', 'JavaScript', 'BI Charts', 'QR E-Vouchers', 'Admin Dashboard'],
     repo: null,
     demo: 'https://radwasengr.github.io/TERHAL-Hotel-and-Tourism-System/',
-    image: null,
-    placeholderIcon: 'fa-solid fa-plane-departure',
+    image: terhalPreview,
+    imageContain: true,
+    imageAlt:
+      'TERHAL Hotel and Tourism Management System Arabic hero interface showing destination search bar, Egypt coastal backdrop, and login controls',
   },
   {
     id: 'breast-cancer-care-ai',
@@ -182,13 +185,18 @@ function Projects() {
           <div className="col-md-6 col-lg-4" key={project.id}>
             <article className="surface-card surface-card--interactive p-3 h-100 d-flex flex-column">
               {project.image ? (
-                <div className="project-media mb-3">
+                <div
+                  className={`project-media mb-3 ${
+                    project.imageContain ? 'project-media--contain' : ''
+                  }`}
+                >
                   <img
                     src={project.image}
                     alt={project.imageAlt}
                     width="480"
                     height="300"
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
               ) : (
@@ -290,6 +298,17 @@ function Projects() {
             </div>
 
             <div className="dialog-body">
+              {selectedProject.image && (
+                <div className="dialog-preview-media">
+                  <img
+                    src={selectedProject.image}
+                    alt={selectedProject.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              )}
+
               <div className="mb-3">
                 <div className="small text-uppercase fw-bold text-primary mb-1">My Role</div>
                 <p className="mb-0 fw-semibold">{selectedProject.role}</p>
