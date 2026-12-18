@@ -2,42 +2,60 @@ import { useState } from 'react';
 
 const SKILL_CATEGORIES = {
   frontend: {
-    title: 'Front-End',
+    title: 'Frontend',
     icon: 'fa-laptop-code',
     items: [
-      { name: 'HTML5', icon: 'fa-brands fa-html5 text-danger' },
-      { name: 'CSS3', icon: 'fa-brands fa-css3-alt text-primary' },
-      { name: 'JavaScript (ES6+)', icon: 'fa-brands fa-js text-warning' },
-      { name: 'TypeScript', icon: 'fa-solid fa-code text-info' },
       { name: 'React', icon: 'fa-brands fa-react text-info' },
       { name: 'Next.js', icon: 'fa-solid fa-n' },
-      { name: 'Vite', icon: 'fa-solid fa-bolt text-warning' },
+      { name: 'TypeScript', icon: 'fa-solid fa-code text-info' },
+      { name: 'JavaScript (ES6+)', icon: 'fa-brands fa-js text-warning' },
+      { name: 'HTML5', icon: 'fa-brands fa-html5 text-danger' },
+      { name: 'CSS3', icon: 'fa-brands fa-css3-alt text-primary' },
       { name: 'Tailwind CSS', icon: 'fa-solid fa-wind text-info' },
       { name: 'Bootstrap', icon: 'fa-brands fa-bootstrap text-primary' },
+      { name: 'Vite', icon: 'fa-solid fa-bolt text-warning' },
+      { name: 'RTL & Bilingual Layouts', icon: 'fa-solid fa-language text-primary' },
     ],
   },
-  mobileAndLanguages: {
-    title: 'Mobile & Languages',
-    icon: 'fa-code',
+  backend: {
+    title: 'Backend & Data',
+    icon: 'fa-server',
     items: [
-      { name: 'Flutter', icon: 'fa-solid fa-mobile-screen-button text-info' },
-      { name: 'Dart', icon: 'fa-solid fa-bullseye text-primary' },
-      { name: 'Python', icon: 'fa-brands fa-python text-warning' },
-      { name: 'C++', icon: 'fa-solid fa-c text-primary' },
-      { name: 'C#', icon: 'fa-solid fa-hashtag text-primary' },
-      { name: 'Java', icon: 'fa-brands fa-java text-danger' },
-      { name: 'SQL', icon: 'fa-solid fa-database text-info' },
+      { name: 'Node.js', icon: 'fa-brands fa-node-js text-success' },
+      { name: 'Express', icon: 'fa-solid fa-route text-primary' },
+      { name: 'REST APIs', icon: 'fa-solid fa-gears text-warning' },
+      { name: 'SQLite', icon: 'fa-solid fa-database text-info' },
+      { name: 'JWT Authentication', icon: 'fa-solid fa-shield-halved text-primary' },
+      { name: 'SQL', icon: 'fa-solid fa-table text-info' },
     ],
   },
-  dataDesignTools: {
-    title: 'Data, Design & Tools',
+  tools: {
+    title: 'Tools',
     icon: 'fa-screwdriver-wrench',
     items: [
       { name: 'Power BI', icon: 'fa-solid fa-chart-column text-warning' },
       { name: 'Git', icon: 'fa-brands fa-git-alt text-danger' },
       { name: 'GitHub', icon: 'fa-brands fa-github' },
+      { name: 'npm', icon: 'fa-brands fa-npm text-danger' },
+      { name: 'pnpm', icon: 'fa-solid fa-box-open text-warning' },
       { name: 'Figma', icon: 'fa-brands fa-figma text-primary' },
+      { name: 'VS Code', icon: 'fa-solid fa-terminal text-info' },
+    ],
+  },
+  also: {
+    title: 'Also & Languages',
+    icon: 'fa-code',
+    items: [
+      { name: 'Flutter', icon: 'fa-solid fa-mobile-screen-button text-info' },
+      { name: 'Dart', icon: 'fa-solid fa-bullseye text-primary' },
+      { name: 'Python', icon: 'fa-brands fa-python text-warning' },
+      { name: 'C / C++', icon: 'fa-solid fa-c text-primary' },
+      { name: 'C#', icon: 'fa-solid fa-hashtag text-primary' },
+      { name: 'Java', icon: 'fa-brands fa-java text-danger' },
+      { name: 'OOP', icon: 'fa-solid fa-cubes text-success' },
       { name: 'Systems Analysis (ERD, DFD, UML)', icon: 'fa-solid fa-diagram-project text-success' },
+      { name: 'Arabic (Native)', icon: 'fa-solid fa-globe text-primary' },
+      { name: 'English (Fluent)', icon: 'fa-solid fa-globe text-info' },
     ],
   },
 };
@@ -53,10 +71,10 @@ function Skills() {
   return (
     <section id="skills" className="portfolio-section">
       <div className="section-header text-center">
-        <span className="section-eyebrow">Technical Stack</span>
-        <h2 className="section-title">Skills &amp; Technologies</h2>
+        <span className="section-eyebrow">Technical Skills</span>
+        <h2 className="section-title">Skills &amp; Languages</h2>
         <p className="section-subtitle">
-          Production front-end frameworks, mobile &amp; systems languages, and BI/design tooling.
+          Frontend frameworks, backend/data foundations, developer tooling, and spoken languages.
         </p>
       </div>
 

@@ -1,31 +1,24 @@
 import { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
-
-const EMAIL_ADDRESS = 'radwasengr44@gmail.com';
+import { CV_FILE_NAME, CV_URL, PROFILE } from './data/profile';
 
 const SOCIAL_LINKS = [
   {
     label: 'Email',
-    href: `mailto:${EMAIL_ADDRESS}`,
+    href: `mailto:${PROFILE.email}`,
     icon: 'fa-solid fa-envelope',
     external: false,
   },
   {
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/radwa-s-2b4079306',
+    href: PROFILE.linkedin,
     icon: 'fa-brands fa-linkedin-in',
     external: true,
   },
   {
     label: 'GitHub',
-    href: 'https://github.com/RadwaSengr',
+    href: PROFILE.github,
     icon: 'fa-brands fa-github',
-    external: true,
-  },
-  {
-    label: 'Facebook',
-    href: 'https://www.facebook.com/share/19WkpMHX4a/',
-    icon: 'fa-brands fa-facebook-f',
     external: true,
   },
 ];
@@ -55,11 +48,11 @@ function Contact() {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(EMAIL_ADDRESS);
+      await navigator.clipboard.writeText(PROFILE.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      window.location.href = `mailto:${EMAIL_ADDRESS}`;
+      window.location.href = `mailto:${PROFILE.email}`;
     }
   };
 
@@ -78,10 +71,10 @@ function Contact() {
       const body = encodeURIComponent(
         `Name: ${formData.user_name.trim()}\nEmail: ${formData.user_email.trim()}\n\n${formData.message.trim()}`
       );
-      window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
       setStatus({
         type: 'info',
-        message: `Opening your email client to send this message to ${EMAIL_ADDRESS}. You can also copy the email address above.`,
+        message: `Opening your email client to send this message to ${PROFILE.email}. You can also copy the email address above.`,
       });
       return;
     }
@@ -102,7 +95,7 @@ function Contact() {
       .catch(() => {
         setStatus({
           type: 'error',
-          message: `Could not send via form right now. Please email me directly at ${EMAIL_ADDRESS}.`,
+          message: `Could not send via form right now. Please email me directly at ${PROFILE.email}.`,
         });
         setLoading(false);
       });
@@ -115,7 +108,7 @@ function Contact() {
           <span className="section-eyebrow">Contact</span>
           <h2 className="section-title">Get In Touch</h2>
           <p className="section-subtitle">
-            Open to front-end software engineering roles, internships, and collaborative web
+            {PROFILE.location} · Open to frontend developer roles, internships, and collaborative web
             projects.
           </p>
         </div>
@@ -137,6 +130,15 @@ function Contact() {
             </a>
           ))}
 
+          <a
+            href={CV_URL}
+            download={CV_FILE_NAME}
+            className="btn btn-sm btn-outline-primary rounded-pill px-3 py-2"
+          >
+            <i className="fa-solid fa-file-arrow-down me-2" aria-hidden="true"></i>
+            Download CV
+          </a>
+
           <button
             type="button"
             onClick={handleCopyEmail}
@@ -147,7 +149,7 @@ function Contact() {
               className={`fa-solid ${copied ? 'fa-check' : 'fa-copy'} me-2`}
               aria-hidden="true"
             ></i>
-            {copied ? 'Email Copied!' : `Copy ${EMAIL_ADDRESS}`}
+            {copied ? 'Email Copied!' : `Copy ${PROFILE.email}`}
           </button>
         </div>
 

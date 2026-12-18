@@ -41,11 +41,12 @@ Add desktop and mobile screenshots to docs/screenshots/ and uncomment below:
 
 | Project | Focus / Description | Tech Stack | Links |
 | :--- | :--- | :--- | :--- |
-| **Nabd AI** *(2026–2027)* | Graduation project: Oncology & Women's Health clinic management system with RBAC, BI dashboards, and RAG integration. | Next.js, React, TypeScript, Tailwind CSS, RBAC, BI, RAG | [GitHub](https://github.com/iamahmedsalah/NABD) *(branch `RADWA-FRONTEND`)* |
-| **TERHAL (ترحال)** *(Dec 2026)* | Full-stack enterprise IS hotel & tourism management system with QR E-vouchers, promo codes, BI charts, and admin dashboard. | React, JavaScript, BI Charts, QR E-Vouchers | [Live Demo](https://radwasengr.github.io/TERHAL-Hotel-and-Tourism-System/) |
-| **BreastCancerCare AI** *(Aug 2026)* | 4th Place AI Hackathon (Team ReNova): Bilingual (AR/EN) RAG-based patient education web app. | React, TypeScript, Bootstrap, HTML5, CSS3, RAG | [Live Demo](https://radwasengr.github.io/breast-cancer-care-ai/) · [GitHub](https://github.com/RadwaSengr/BreastCancerCare-AI) |
-| **SAKINA** *(Aug 2026)* | E-commerce storefront for gemstones & prayer beads, backed by systems analysis (ERD, DFD, UML) and Figma prototypes. | React, TypeScript, HTML5, CSS3, Figma | [Live Demo](https://radwasengr.github.io/SAKINA-NaturalStones/) · [GitHub](https://github.com/RadwaSengr/SAKINA) |
-| **Wonderland Restaurant** *(Aug 2026)* | Responsive static restaurant website with structured menus and mobile-friendly layouts. | HTML5, CSS3, JavaScript | [Live Demo](https://radwasengr.github.io/wonder-land-restaurant/) · [GitHub](https://github.com/RadwaSengr/Wonderland-Restaurant) |
+| **Nabd AI** *(2026–2027)* | Graduation project: Oncology & women's-health clinic management system with role-based views, BI dashboards, and RAG-assisted clinical guidance. | Next.js, React, TypeScript, Tailwind CSS | [GitHub](https://github.com/iamahmedsalah/NABD) *(branch `RADWA-FRONTEND`)* |
+| **TERHAL** *(Nov 2026)* | Bilingual AR/EN hotel & tourism booking platform with JWT auth, bcrypt, live EGP pricing, promo codes, QR e-vouchers, 48-hour auto-cancellation, and admin console (43-check test script). | Node.js, Express, SQLite | [Live Demo](https://radwasengr.github.io/TERHAL-Hotel-and-Tourism-System) · [GitHub](https://github.com/RadwaSengr/TERHAL-Hotel-and-Tourism-System) |
+| **BreastCancerCare-AI** *(Aug 2026)* | Top 5 Finalist, National AI Hackathon: Bilingual breast-cancer education app integrated with Express/tRPC backend and retrieval workflow. | React, TypeScript, Vite | [Live Demo](https://radwasengr.github.io/breast-cancer-care-ai) · [GitHub](https://github.com/RadwaSengr/breast-cancer-care-ai) |
+| **GenAI Open Agent Hackathon — Team ReNova** *(Oct 2026)* | Led Team ReNova (22–27 Oct 2026) and built the frontend & retrieval workflows of the team's healthcare RAG system. | Team Lead, Frontend, UI/UX | — |
+| **SAKINA** *(Sep 2026)* | Arabic/English natural-stone storefront with RTL layouts, stone-detail pages, shopping bag, checkout, and owner order-management interface. | React, TypeScript, Vite | [Live Demo](https://radwasengr.github.io/SAKINA-NaturalStones) · [GitHub](https://github.com/RadwaSengr/SAKINA-NaturalStones) |
+| **Wonder Land Restaurant** *(Sep–Dec 2026)* | Restaurant site with menu, gallery, cart & checkout, order tracking, reservations, and staff admin interface, documented with UML diagrams. | HTML, CSS, JavaScript | [Live Demo](https://radwasengr.github.io/wonder-land-restaurant) · [GitHub](https://github.com/RadwaSengr/wonder-land-restaurant) |
 
 ---
 
@@ -65,9 +66,11 @@ Add desktop and mobile screenshots to docs/screenshots/ and uncomment below:
 radwa-portfolio/
 ├── public/                              # Static assets served at base URL
 │   ├── favicon.png                      # Site favicon
-│   └── Radwa Usama Sengr - CV (1).pdf   # Downloadable resume
+│   └── Radwa-Sengr-CV.pdf               # Downloadable resume (single source of truth)
 ├── src/
 │   ├── assets/                          # Bundled images (portrait & project previews)
+│   ├── data/
+│   │   └── profile.js                   # Centralized profile info & CV_URL constant
 │   ├── About.jsx                        # Summary & core engineering focus
 │   ├── App.jsx                          # Root layout, theme state & section composition
 │   ├── Certificates.jsx                 # Certifications & hackathon recognition
@@ -121,6 +124,13 @@ npm run dev
 | `npm run lint` | Run ESLint across the project |
 | `npm run deploy` | Run `predeploy` (`npm run build`) and publish `dist/` via `gh-pages` |
 
+### How to Update CV
+
+All Download CV and View CV links across the site read from `CV_URL` in `src/data/profile.js`. To update your resume later:
+
+1. Replace `public/Radwa-Sengr-CV.pdf` keeping the **exact same filename**.
+2. Run `npm run deploy` to rebuild and publish to GitHub Pages (no component edits needed).
+
 ### Optional EmailJS Environment Variables
 
 To enable direct form submission via EmailJS (otherwise the form falls back to `mailto:`):
@@ -156,7 +166,7 @@ npm run deploy
 
 - **Portfolio:** [radwasengr.github.io/radwa-portfolio](https://radwasengr.github.io/radwa-portfolio/)
 - **GitHub:** [github.com/RadwaSengr](https://github.com/RadwaSengr)
-- **LinkedIn:** [linkedin.com/in/radwa-s-2b4079306](https://www.linkedin.com/in/radwa-s-2b4079306)
+- **LinkedIn:** [linkedin.com/in/radwasengr](https://www.linkedin.com/in/radwasengr)
 - **Email:** [radwasengr44@gmail.com](mailto:radwasengr44@gmail.com)
 
 ---

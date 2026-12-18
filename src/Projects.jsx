@@ -7,47 +7,47 @@ import wonderlandImg from './assets/wonderland.jpg';
 const PROJECTS = [
   {
     id: 'nabd-ai',
-    name: 'Nabd AI',
-    subtitle: "Oncology & Women's Health Clinic Management System",
-    period: '2026 — 2027 · Graduation Project',
-    category: 'Healthcare · AI & BI',
-    role: 'Front-End Software Engineer (Branch: RADWA-FRONTEND)',
+    name: 'Nabd AI — Clinic Management System',
+    subtitle: "Oncology & Women's-Health Clinic System",
+    period: '2026 – 2027',
+    statusBadge: 'Graduation Project · In Progress',
+    category: 'Healthcare · Next.js & BI',
+    role: 'Frontend Developer (Branch: RADWA-FRONTEND)',
     problem:
-      'Oncology and women’s health clinics struggle with fragmented patient records, manual appointment triage, and lack of role-specific clinical analytics.',
+      "Oncology and women's-health clinics need role-specific operational views and clear analytics to coordinate patient flow and clinical workflows.",
     summary:
-      'Enterprise clinic management platform featuring role-based access control (RBAC), interactive BI dashboards, and RAG-assisted clinical support.',
+      "Frontend of an oncology and women's-health clinic system (graduation project) with role-based views for clinicians, admins, and support staff, plus BI dashboards and RAG-assisted clinical guidance.",
     features: [
-      'Role-Based Access Control (RBAC) views for clinicians, admins, and support staff.',
-      'Interactive Business Intelligence dashboards for patient flow and clinic metrics.',
-      'RAG (Retrieval-Augmented Generation) integration for structured clinical guidance.',
-      'Modular Next.js & TypeScript front-end architecture with Tailwind CSS.',
+      'Role-based views for clinicians, admins, and support staff.',
+      'BI dashboards for patient flow and clinic metrics.',
+      'Built in Next.js, TypeScript, and Tailwind CSS with RAG-assisted clinical guidance (branch RADWA-FRONTEND).',
     ],
-    tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'RBAC', 'BI Dashboards', 'RAG'],
+    tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'BI Dashboards', 'RAG'],
     repo: 'https://github.com/iamahmedsalah/NABD',
-    repoNote: 'See branch RADWA-FRONTEND for front-end contributions',
+    repoNote: 'Contributions on branch RADWA-FRONTEND',
     demo: null,
     image: null,
     placeholderIcon: 'fa-solid fa-heart-pulse',
   },
   {
     id: 'terhal',
-    name: 'TERHAL (ترحال)',
-    subtitle: 'Hotel & Tourism Management System',
-    period: 'December 2026 · Enterprise IS Project',
-    category: 'Enterprise IS · BI',
-    role: 'Full-Stack & Front-End Systems Developer',
+    name: 'TERHAL — Hotel & Tourism Management System',
+    subtitle: 'Bilingual Booking Platform & Admin Console',
+    period: 'Nov 2026',
+    category: 'Full-Stack · Node.js & SQLite',
+    role: 'Full-Stack Developer',
     problem:
-      'Tourism operators need a unified booking and voucher verification workflow that supports promotional campaigns and real-time revenue visibility.',
+      'Tourism platforms require role-enforced booking, dynamic promo validation, inventory release rules, and administrative revenue visibility.',
     summary:
-      'Full-stack enterprise Information Systems project featuring QR E-vouchers, interactive BI charts, promo code engine, and an admin management dashboard.',
+      'Bilingual Arabic/English booking platform for hotels and guided tours with JWT auth, live EGP pricing, QR e-vouchers, 48-hour auto-cancellation, and an admin console backed by a 43-check test script.',
     features: [
-      'Automated QR E-voucher generation and verification for hotel & tour bookings.',
-      'Admin dashboard with Business Intelligence charts for bookings and occupancy.',
-      'Promo code validation and discount management workflow.',
+      'Guest, customer, and admin roles enforced through JWT authentication and bcrypt-hashed passwords.',
+      'Booking engine with live EGP pricing, server-validated promo codes, QR e-vouchers, and a 48-hour cancellation rule that releases room inventory automatically.',
+      'Admin console with revenue analytics and an audit log, backed by a 43-check automated test script.',
     ],
-    tech: ['React', 'JavaScript', 'BI Charts', 'QR E-Vouchers', 'Admin Dashboard'],
-    repo: null,
-    demo: 'https://radwasengr.github.io/TERHAL-Hotel-and-Tourism-System/',
+    tech: ['Node.js', 'Express', 'SQLite', 'JWT Auth', 'bcrypt', 'Bilingual AR/EN'],
+    repo: 'https://github.com/RadwaSengr/TERHAL-Hotel-and-Tourism-System',
+    demo: 'https://radwasengr.github.io/TERHAL-Hotel-and-Tourism-System',
     image: terhalPreview,
     imageContain: true,
     imageAlt:
@@ -55,69 +55,89 @@ const PROJECTS = [
   },
   {
     id: 'breast-cancer-care-ai',
-    name: 'BreastCancerCare AI',
-    subtitle: 'Bilingual RAG-Based Patient Education Web App',
-    period: 'August 2026 · 4th Place AI Hackathon',
+    name: 'BreastCancerCare-AI',
+    subtitle: 'Top 5 Finalist, National AI Hackathon',
+    period: 'Aug 2026',
+    statusBadge: 'Top 5 Finalist',
     category: 'AI Healthcare · Bilingual',
-    role: 'Front-End Developer (Team ReNova)',
+    role: 'Frontend Developer',
     problem:
-      'Patients seeking breast cancer guidance often face complex medical jargon and a lack of trustworthy, accessible Arabic and English educational resources.',
+      'Patients need accessible, trustworthy bilingual breast-cancer educational guidance delivered cleanly on any device.',
     summary:
-      'Ranked 4th out of 25 teams at the AI Hackathon. Bilingual (Arabic/English) RAG-powered patient education web application built for clarity and empathy.',
+      "Frontend of a bilingual breast-cancer education app shipped within the hackathon deadline, working with the team's Express/tRPC backend and retrieval workflow.",
     features: [
-      'Bilingual Arabic & English interface tailored for patient accessibility.',
-      'RAG-grounded Q&A experience connecting users with curated medical guidance.',
-      'Responsive React & TypeScript UI built with Bootstrap.',
+      "Shipped responsive bilingual frontend working with the team's Express/tRPC backend and retrieval workflow.",
+      'Team placed in the Top 5 of a national hackathon organized by ITIDA, TIEC, Orange Digital Center Egypt, Creativa Innovation Hubs, and Instant Software Solutions.',
     ],
-    tech: ['React', 'TypeScript', 'Bootstrap', 'HTML5', 'CSS3', 'RAG Integration'],
-    repo: 'https://github.com/RadwaSengr/BreastCancerCare-AI',
-    demo: 'https://radwasengr.github.io/breast-cancer-care-ai/',
+    tech: ['React', 'TypeScript', 'Vite', 'Express / tRPC', 'RAG Workflow'],
+    repo: 'https://github.com/RadwaSengr/breast-cancer-care-ai',
+    demo: 'https://radwasengr.github.io/breast-cancer-care-ai',
     image: breastCancerImg,
-    imageAlt: 'BreastCancerCare AI bilingual patient education web application preview',
+    imageAlt: 'BreastCancerCare-AI bilingual patient education web application preview',
+  },
+  {
+    id: 'genai-renova',
+    name: 'GenAI Open Agent Hackathon — Team ReNova',
+    subtitle: 'Healthcare RAG System',
+    period: 'Oct 2026',
+    statusBadge: 'Team Lead · Frontend · UI/UX',
+    category: 'GenAI Hackathon · RAG',
+    role: 'Team Lead, Frontend & UI/UX',
+    problem:
+      'Patient-care workflows require clear, intuitive interfaces paired with accurate retrieval-augmented generation.',
+    summary:
+      "Led Team ReNova through the GenAI Open Agent Hackathon (22–27 October 2026) and built the frontend of the team's healthcare RAG system, owning UI/UX and working on the retrieval side.",
+    features: [
+      'Led Team ReNova through the GenAI Open Agent Hackathon (22–27 October 2026).',
+      "Built the frontend of the team's healthcare RAG system, owning UI/UX and working on the retrieval side for patient-care workflows.",
+    ],
+    tech: ['Team Lead', 'Frontend', 'UI/UX', 'Healthcare RAG'],
+    repo: null,
+    demo: null,
+    image: null,
+    placeholderIcon: 'fa-solid fa-robot',
   },
   {
     id: 'sakina',
-    name: 'SAKINA',
-    subtitle: 'Gemstones & Prayer Beads E-Commerce Platform',
-    period: 'August 2026 · E-Commerce & Systems Analysis',
-    category: 'E-Commerce · UI/UX',
-    role: 'Front-End Developer & Systems Analyst',
+    name: 'SAKINA — Natural-Stone Storefront',
+    subtitle: 'Bilingual Arabic/English RTL E-Commerce',
+    period: 'Sep 2026',
+    category: 'E-Commerce · RTL',
+    role: 'Frontend Developer & UI Designer',
     problem:
-      'Artisanal gemstone and prayer bead sellers need a calm, trustworthy digital storefront backed by structured inventory and order flows.',
+      'Artisanal natural-stone storefronts need seamless Arabic/English RTL layouts, smooth shopping flows, and clear owner order management.',
     summary:
-      'Responsive e-commerce web application for natural gemstones and prayer beads, backed by full systems analysis (ERD, DFD, UML) and Figma prototypes.',
+      'Arabic/English storefront with RTL layouts featuring collection and stone-detail pages, shopping bag, checkout, and an owner order-management interface.',
     features: [
-      'Catalog browsing and product presentation designed from Figma prototypes.',
-      'Backed by formal systems analysis documentation (ERD, DFD, UML).',
-      'Responsive React & TypeScript storefront optimized for mobile shoppers.',
+      'Built Arabic/English storefront with RTL layouts: collection and stone-detail pages, shopping bag, checkout, and owner order-management interface.',
+      'Owned the responsive layouts and visual design across desktop and mobile.',
     ],
-    tech: ['React', 'TypeScript', 'HTML5', 'CSS3', 'Figma', 'Systems Analysis'],
-    repo: 'https://github.com/RadwaSengr/SAKINA',
-    demo: 'https://radwasengr.github.io/SAKINA-NaturalStones/',
+    tech: ['React', 'TypeScript', 'Vite', 'RTL Layouts', 'Responsive UI'],
+    repo: 'https://github.com/RadwaSengr/SAKINA-NaturalStones',
+    demo: 'https://radwasengr.github.io/SAKINA-NaturalStones',
     image: sakinaImg,
-    imageAlt: 'SAKINA gemstones and prayer beads e-commerce web application preview',
+    imageAlt: 'SAKINA Natural-Stone Storefront bilingual e-commerce preview',
   },
   {
     id: 'wonderland',
-    name: 'Wonderland Restaurant',
-    subtitle: 'Responsive Restaurant Web Experience',
-    period: 'August 2026 · Static Web',
-    category: 'Web Design · Static',
-    role: 'Front-End Developer',
+    name: 'Wonder Land Restaurant',
+    subtitle: 'Ordering, Reservations & Staff Admin Site',
+    period: 'Sep 2026 – Dec 2026',
+    category: 'Web & UML Systems',
+    role: 'Frontend Developer & Systems Analyst',
     problem:
-      'Local restaurants need a fast-loading, mobile-friendly digital menu and brand showcase without heavy framework overhead.',
+      'Restaurants need an integrated web experience for menu browsing, reservations, order tracking, and staff management.',
     summary:
-      'Responsive static HTML & CSS restaurant website featuring structured menu sections, visual dish highlights, and clean mobile navigation.',
+      'Restaurant site with menu, gallery, cart and checkout, order tracking, table reservations, and a staff admin interface; documented with UML use-case, class, and sequence diagrams.',
     features: [
-      'Pure semantic HTML5 and modern CSS3 responsive grid layout.',
-      'Fast initial load with zero heavy runtime dependencies.',
-      'Interactive menu presentation across desktop and mobile viewports.',
+      'Menu, gallery, cart and checkout, order tracking, table reservations, and staff admin interface.',
+      'Documented with UML use-case, class, and sequence diagrams.',
     ],
-    tech: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
-    repo: 'https://github.com/RadwaSengr/Wonderland-Restaurant',
-    demo: 'https://radwasengr.github.io/wonder-land-restaurant/',
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'UML Diagrams'],
+    repo: 'https://github.com/RadwaSengr/wonder-land-restaurant',
+    demo: 'https://radwasengr.github.io/wonder-land-restaurant',
     image: wonderlandImg,
-    imageAlt: 'Wonderland Restaurant responsive website preview',
+    imageAlt: 'Wonder Land Restaurant website preview',
   },
 ];
 
@@ -172,11 +192,11 @@ function Projects() {
   return (
     <section id="projects" className="portfolio-section">
       <div className="section-header text-center">
-        <span className="section-eyebrow">Featured Work</span>
-        <h2 className="section-title">Projects &amp; Case Studies</h2>
+        <span className="section-eyebrow">Projects</span>
+        <h2 className="section-title">Featured Projects &amp; Case Studies</h2>
         <p className="section-subtitle">
-          Selected systems and web applications spanning healthcare AI, enterprise BI, e-commerce,
-          and responsive front-end engineering.
+          Bilingual web applications, hackathon builds, and full-stack booking &amp; clinic
+          management systems.
         </p>
       </div>
 
@@ -213,7 +233,13 @@ function Projects() {
               )}
 
               <div className="d-flex flex-column flex-grow-1 px-1">
-                <div className="small text-primary fw-semibold mb-1">{project.period}</div>
+                <div className="d-flex align-items-center justify-content-between gap-2 flex-wrap mb-1">
+                  <span className="small text-primary fw-semibold">{project.period}</span>
+                  {project.statusBadge && (
+                    <span className="timeline-badge">{project.statusBadge}</span>
+                  )}
+                </div>
+
                 <h3 className="h5 mb-1">{project.name}</h3>
                 <p className="small text-body-secondary mb-3 flex-grow-1">{project.summary}</p>
 
@@ -283,7 +309,7 @@ function Projects() {
               <div>
                 <div className="small fw-semibold text-primary mb-1">{selectedProject.period}</div>
                 <h2 id="case-study-title" className="h4 mb-0">
-                  {selectedProject.name} — {selectedProject.subtitle}
+                  {selectedProject.name}
                 </h2>
               </div>
               <button
@@ -352,7 +378,7 @@ function Projects() {
                   className="btn btn-sm btn-outline-primary"
                 >
                   <i className="fa-brands fa-github me-1" aria-hidden="true"></i>
-                  View Repository
+                  GitHub
                 </a>
               )}
               {selectedProject.demo && (
@@ -363,7 +389,7 @@ function Projects() {
                   className="btn btn-sm btn-primary"
                 >
                   <i className="fa-solid fa-arrow-up-right-from-square me-1" aria-hidden="true"></i>
-                  Open Live Demo
+                  Live Demo
                 </a>
               )}
               <button

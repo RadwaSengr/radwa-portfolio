@@ -3,7 +3,7 @@ function Education() {
     <section id="education" className="portfolio-section">
       <div className="section-header text-center">
         <span className="section-eyebrow">Education</span>
-        <h2 className="section-title">Academic Foundation</h2>
+        <h2 className="section-title">Academic Background</h2>
       </div>
 
       <div className="row justify-content-center">
@@ -24,31 +24,23 @@ function Education() {
                   <i className="fa-solid fa-graduation-cap fs-4"></i>
                 </div>
                 <div>
-                  <h3 className="h4 mb-1">
-                    B.Sc. in Business Information Systems (BIS)
-                  </h3>
+                  <h3 className="h4 mb-1">Bachelor of Business Information Systems (BIS)</h3>
                   <p className="mb-0 fw-semibold text-primary">
-                    Faculty of Business Information Systems — Senior (Class of 2027)
+                    High Institute of Engineering and Technology (BHI), El Beheira, Egypt
                   </p>
                 </div>
               </div>
               <span className="timeline-badge align-self-start align-self-md-center">
-                Class of 2027
+                Sep 2024 – Sep 2027 (expected)
               </span>
             </div>
 
-            <p className="mb-3">
-              Combining software engineering with enterprise systems analysis, database design, and
-              business intelligence to bridge technical architecture with real organizational needs.
-            </p>
-
-            <div className="d-flex flex-wrap gap-2">
+            <div className="d-flex flex-wrap gap-2 mt-3">
               {[
-                'Software Engineering',
                 'Web Technologies',
-                'Data Structures',
                 'Systems Analysis (ERD, DFD, UML)',
-                'Database Management (SQL)',
+                'Object-Oriented Programming',
+                'Database Systems (SQL)',
                 'Business Intelligence',
               ].map((course) => (
                 <span key={course} className="tech-pill">

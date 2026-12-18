@@ -1,9 +1,11 @@
+import { CV_FILE_NAME, CV_URL, PROFILE } from './data/profile';
+
 function About() {
   const focusAreas = [
-    'Production React & Next.js UI Architecture',
-    'TypeScript & Component Design Systems',
-    'Enterprise Dashboards & Workflow Automation',
-    'Accessible, Mobile-First Web Experiences',
+    'Bilingual (AR/EN) & RTL Layouts in React, Next.js & TypeScript',
+    'Modular Role-Based Dashboards & Validated Workflow Forms',
+    'Full-Stack Integration with JWT Auth, Express APIs & SQLite',
+    'Responsive UI/UX from Figma Prototypes & Systems Analysis',
   ];
 
   return (
@@ -13,17 +15,18 @@ function About() {
           <div className="col-lg-7">
             <span className="section-eyebrow">About Me</span>
             <h2 className="section-title">
-              Engineering interfaces that simplify real-world operations
+              Building bilingual, responsive web interfaces &amp; real-world systems
             </h2>
             <p className="mb-3">
-              I&apos;m <strong>Radwa Usama Sengr</strong>, a Front-End Software Engineer and
-              Business Information Systems (BIS) senior (Class of 2027). I combine software
-              engineering with systems analysis to build structured, maintainable web applications.
+              I&apos;m <strong>{PROFILE.name}</strong>, a {PROFILE.title} based in{' '}
+              <strong>{PROFILE.location}</strong> and a Business Information Systems undergraduate
+              (graduating September 2027).
             </p>
             <p className="mb-0">
-              From replacing manual spreadsheets with internal operations platforms to shipping
-              hackathon-winning AI healthcare apps and BI-driven tourism systems, I focus on clean
-              architecture, responsive layouts, and measurable usability.
+              I build bilingual, responsive interfaces in React, Next.js, TypeScript, and
+              JavaScript, and go beyond the interface with JWT authentication, Express APIs, and
+              SQLite schemas. I placed in the Top 5 of a national AI hackathon and led Team ReNova
+              in the GenAI Open Agent Hackathon.
             </p>
           </div>
 
@@ -46,22 +49,26 @@ function About() {
               </ul>
               <div className="d-flex flex-wrap gap-2">
                 <a
-                  href="https://github.com/RadwaSengr"
+                  href={PROFILE.github}
                   target="_blank"
                   rel="noreferrer"
                   className="btn btn-sm btn-outline-primary"
                 >
                   <i className="fa-brands fa-github me-2" aria-hidden="true"></i>
-                  GitHub Profile
+                  GitHub
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/radwa-s-2b4079306"
+                  href={PROFILE.linkedin}
                   target="_blank"
                   rel="noreferrer"
                   className="btn btn-sm btn-outline-primary"
                 >
                   <i className="fa-brands fa-linkedin-in me-2" aria-hidden="true"></i>
                   LinkedIn
+                </a>
+                <a href={CV_URL} download={CV_FILE_NAME} className="btn btn-sm btn-navy">
+                  <i className="fa-solid fa-file-arrow-down me-2" aria-hidden="true"></i>
+                  Download CV
                 </a>
               </div>
             </div>

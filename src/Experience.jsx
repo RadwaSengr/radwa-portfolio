@@ -1,56 +1,25 @@
-const MILESTONES = [
+const EXPERIENCE_ITEMS = [
   {
-    id: 'al-asriya',
-    role: 'Front-End Software Engineer',
-    organization: 'Al-Asriya Transport & Customs Clearance',
-    period: '2026 — Present',
-    badge: 'Industry Experience',
+    id: 'frontend-dev',
+    role: 'Frontend Developer',
+    organization: 'Internal Web Management System',
+    period: '2026 – Present',
     icon: 'fa-solid fa-laptop-code',
-    summary:
-      'Designing and building an internal web management system to replace manual Excel operations across accounting, transport contractor coordination, and customs clearance workflows.',
     highlights: [
-      'Architected modular, role-friendly UI views for operational tracking and financial workflows.',
-      'Replaced error-prone spreadsheet entry with structured, validated web forms and searchable tables.',
+      'Building an internal web management system with modular, role-based UI views for operational tracking and financial workflows.',
+      'Replaced error-prone spreadsheet entry with structured, validated web forms and searchable data tables.',
     ],
   },
   {
-    id: 'nextgen',
-    role: 'Flutter Mobile Development Intern',
-    organization: 'NEXTGEN Institute',
-    period: 'Completed Nov 2026',
-    badge: 'Internship',
+    id: 'nextgen-flutter',
+    role: 'Flutter Development Internship',
+    organization: 'NextGen Institute',
+    period: 'Oct – Nov 2026',
     icon: 'fa-solid fa-mobile-screen-button',
-    summary:
-      'Completed intensive hands-on mobile engineering training building cross-platform Flutter applications with Dart, responsive widget trees, and clean state management.',
     highlights: [
-      'Built reusable mobile UI components and multi-screen navigation flows in Flutter & Dart.',
-      'Applied responsive layout patterns and clean code structure across Android & iOS targets.',
+      'Built a four-screen food-delivery app in Flutter and Figma: onboarding, login, a home dashboard with food categories and popular items, and item pages with an add-to-cart flow.',
+      'Worked in Dart and Flutter, and owned the UI and UX so the experience stayed polished and interactive across all four screens.',
     ],
-  },
-  {
-    id: 'ai-hackathon',
-    role: '4th Place Finalist (Out of 25 Teams)',
-    organization: 'AI Hackathon — Team ReNova',
-    period: 'August 2026',
-    badge: 'Competition',
-    icon: 'fa-solid fa-trophy',
-    summary:
-      'Organized by Instant Software Solutions, Orange Digital Center Egypt, Creativa, ITIDA & TIEC. Built the bilingual front-end for BreastCancerCare AI, a RAG-powered patient education platform.',
-    highlights: [
-      'Delivered a bilingual (Arabic/English) accessible web interface under hackathon time constraints.',
-      'Ranked 4th out of 25 competing teams for technical execution and social impact.',
-    ],
-  },
-  {
-    id: 'community',
-    role: 'Active Developer Community Participant',
-    organization: 'DevFest & Egyptian Tech Summits',
-    period: '2024 — 2026',
-    badge: 'Community',
-    icon: 'fa-solid fa-users',
-    summary:
-      'Engaged in local engineering events including DevFest and tech summits, staying current with modern front-end architecture, AI integration, and software engineering best practices.',
-    highlights: [],
   },
 ];
 
@@ -58,15 +27,15 @@ function Experience() {
   return (
     <section id="experience" className="portfolio-section">
       <div className="section-header text-center">
-        <span className="section-eyebrow">Experience &amp; Milestones</span>
-        <h2 className="section-title">Real-world engineering &amp; impact</h2>
+        <span className="section-eyebrow">Experience</span>
+        <h2 className="section-title">Engineering &amp; Internship Experience</h2>
         <p className="section-subtitle">
-          Production web systems, mobile engineering training, and competitive hackathon delivery.
+          Production web management interfaces and cross-platform mobile UI/UX delivery.
         </p>
       </div>
 
       <div className="row g-4">
-        {MILESTONES.map((item) => (
+        {EXPERIENCE_ITEMS.map((item) => (
           <div className="col-lg-6" key={item.id}>
             <article className="surface-card surface-card--interactive timeline-item h-100 d-flex flex-column">
               <div className="d-flex align-items-start justify-content-between gap-3 mb-3 flex-wrap">
@@ -91,21 +60,17 @@ function Experience() {
                 <span className="timeline-badge">{item.period}</span>
               </div>
 
-              <p className="mb-3">{item.summary}</p>
-
-              {item.highlights.length > 0 && (
-                <ul className="list-unstyled small mb-0 mt-auto d-flex flex-column gap-1">
-                  {item.highlights.map((point) => (
-                    <li key={point} className="d-flex align-items-start gap-2">
-                      <i
-                        className="fa-solid fa-angle-right text-primary mt-1"
-                        aria-hidden="true"
-                      ></i>
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <ul className="list-unstyled small mb-0 d-flex flex-column gap-2">
+                {item.highlights.map((point) => (
+                  <li key={point} className="d-flex align-items-start gap-2">
+                    <i
+                      className="fa-solid fa-angle-right text-primary mt-1"
+                      aria-hidden="true"
+                    ></i>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
             </article>
           </div>
         ))}

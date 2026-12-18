@@ -1,3 +1,5 @@
+import { PROFILE } from './data/profile';
+
 function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -11,10 +13,10 @@ function Footer() {
         style={{ maxWidth: '1160px' }}
       >
         <p className="mb-0 small">
-          © {currentYear} <strong>Radwa Usama Sengr</strong>. All rights reserved.
+          © {currentYear} <strong>{PROFILE.name}</strong>. All rights reserved.
         </p>
         <p className="mb-0 small text-primary fw-semibold">
-          Front-End Software Engineer · React &amp; TypeScript
+          {PROFILE.title} · {PROFILE.stackSubtitle}
         </p>
       </div>
     </footer>
