@@ -23,7 +23,7 @@ const SOCIAL_LINKS = [
   },
 ];
 
-function Contact() {
+function Contact({ onOpenCv }) {
   const formRef = useRef(null);
   const [formData, setFormData] = useState({ user_name: '', user_email: '', message: '' });
   const [status, setStatus] = useState({ type: 'idle', message: '' });
@@ -129,6 +129,15 @@ function Contact() {
               {link.label}
             </a>
           ))}
+
+          <button
+            type="button"
+            onClick={onOpenCv}
+            className="btn btn-sm btn-outline-primary rounded-pill px-3 py-2"
+          >
+            <i className="fa-regular fa-eye me-2" aria-hidden="true"></i>
+            View CV
+          </button>
 
           <a
             href={CV_URL}

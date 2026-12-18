@@ -1,6 +1,6 @@
 import { CV_FILE_NAME, CV_URL, PROFILE } from './data/profile';
 
-function About() {
+function About({ onOpenCv }) {
   const focusAreas = [
     'Bilingual (AR/EN) & RTL Layouts in React, Next.js & TypeScript',
     'Modular Role-Based Dashboards & Validated Workflow Forms',
@@ -66,7 +66,11 @@ function About() {
                   <i className="fa-brands fa-linkedin-in me-2" aria-hidden="true"></i>
                   LinkedIn
                 </a>
-                <a href={CV_URL} download={CV_FILE_NAME} className="btn btn-sm btn-navy">
+                <button type="button" onClick={onOpenCv} className="btn btn-sm btn-navy">
+                  <i className="fa-regular fa-eye me-2" aria-hidden="true"></i>
+                  View CV
+                </button>
+                <a href={CV_URL} download={CV_FILE_NAME} className="btn btn-sm btn-outline-primary">
                   <i className="fa-solid fa-file-arrow-down me-2" aria-hidden="true"></i>
                   Download CV
                 </a>

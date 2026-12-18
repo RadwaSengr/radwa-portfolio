@@ -1,7 +1,7 @@
 import profilePic from './assets/Radwa-Sengr.jpeg';
 import { CV_FILE_NAME, CV_URL, PROFILE } from './data/profile';
 
-function Home() {
+function Home({ onOpenCv }) {
   return (
     <section id="home" className="hero-section">
       <div className="hero-card p-4 p-md-5">
@@ -31,18 +31,19 @@ function Home() {
                 <i className="fa-solid fa-layer-group me-2" aria-hidden="true"></i>
                 View Projects
               </a>
-              <a href={CV_URL} download={CV_FILE_NAME} className="btn btn-navy px-4 py-2">
-                <i className="fa-solid fa-file-arrow-down me-2" aria-hidden="true"></i>
-                Download CV
-              </a>
-              <a
-                href={CV_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-outline-primary px-3 py-2"
-              >
+              <button type="button" onClick={onOpenCv} className="btn btn-navy px-4 py-2">
                 <i className="fa-regular fa-eye me-2" aria-hidden="true"></i>
                 View CV
+              </button>
+              <a
+                href={CV_URL}
+                download={CV_FILE_NAME}
+                className="btn btn-outline-primary px-3 py-2"
+                aria-label="Download CV PDF"
+                title="Download CV PDF"
+              >
+                <i className="fa-solid fa-file-arrow-down me-2" aria-hidden="true"></i>
+                Download CV
               </a>
               <a href="#contact" className="btn btn-outline-primary px-3 py-2">
                 <i className="fa-regular fa-envelope me-2" aria-hidden="true"></i>

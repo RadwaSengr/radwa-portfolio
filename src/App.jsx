@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import About from './About';
 import Certificates from './Certificates';
 import Contact from './Contact';
+import CvPreviewModal from './components/CvPreviewModal';
 import Education from './Education';
 import Experience from './Experience';
 import Footer from './Footer';
@@ -30,6 +31,10 @@ function getStoredTheme() {
 function App() {
   const [storedTheme, setStoredTheme] = useState(getStoredTheme);
   const [systemTheme, setSystemTheme] = useState(getSystemTheme);
+  const [isCvOpen, setIsCvOpen] = useState(false);
+
+  const openCvModal = () => setIsCvOpen(true);
+  const closeCvModal = () => setIsCvOpen(false);
 
   const resolvedTheme = storedTheme ?? systemTheme;
 
@@ -90,16 +95,17 @@ function App() {
       <Navbar theme={resolvedTheme} toggleTheme={toggleTheme} />
 
       <main id="main-content" className="container flex-grow-1" style={{ maxWidth: '1160px' }}>
-        <Home />
-        <About />
+        <Home onOpenCv={openCvModal} />
+        <About onOpenCv={openCvModal} />
         <Experience />
         <Projects />
         <Skills />
         <Education />
         <Certificates />
-        <Contact />
+        <Contact onOpenCv={openCvModal} />
       </main>
 
+      <CvPreviewModal isOpen={isCvOpen} onClose={closeCvModal} />
       <ScrollToTop />
       <Footer />
     </div>
