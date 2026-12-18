@@ -593,6 +593,66 @@ a.btn-outline-primary:hover {
   mix-blend-mode: normal;
 }
 
+/* Team ReNova Transparent Wordmark Banner */
+.project-media--renova,
+.dialog-preview-media--renova {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background:
+    radial-gradient(circle at 82% 82%, rgba(158, 27, 50, 0.22), transparent 58%),
+    linear-gradient(135deg, #24172b 0%, #3b1930 100%);
+}
+
+[data-theme="dark"] .project-media--renova,
+[data-bs-theme="dark"] .project-media--renova,
+[data-theme="dark"] .dialog-preview-media--renova,
+[data-bs-theme="dark"] .dialog-preview-media--renova {
+  background:
+    radial-gradient(circle at 82% 82%, rgba(224, 82, 108, 0.22), transparent 55%),
+    linear-gradient(135deg, #0b1120 0%, #17182d 52%, #3a1527 100%);
+}
+
+.dialog-preview-media--renova {
+  height: 230px;
+  padding: 1.25rem;
+}
+
+.renova-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 42, 0.65);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+}
+
+.project-media--renova img.renova-logo-img,
+.dialog-preview-media--renova img.renova-logo-img {
+  width: auto;
+  height: auto;
+  max-width: 78%;
+  max-height: 55%;
+  margin-top: 1.35rem;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 6px 20px rgba(244, 114, 182, 0.16));
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.surface-card--interactive:hover .project-media--renova img.renova-logo-img {
+  transform: scale(1.03);
+}
+
 .dialog-preview-media {
   width: 100%;
   overflow: hidden;

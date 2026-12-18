@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import breastCancerImg from './assets/breast-cancer.jpg';
 import nabdLogoLight from './assets/projects/nabd-logo-light.jpeg';
+import renovaLogo from './assets/projects/renova-logo.png';
 import terhalPreview from './assets/projects/terhal-preview.jpg';
 import sakinaImg from './assets/sakina.jpg';
 import wonderlandImg from './assets/wonderland.jpg';
@@ -97,8 +98,10 @@ const PROJECTS = [
     tech: ['Team Lead', 'Frontend', 'UI/UX', 'Healthcare RAG'],
     repo: null,
     demo: null,
-    image: null,
-    placeholderIcon: 'fa-solid fa-robot',
+    image: renovaLogo,
+    isRenovaBanner: true,
+    imageAlt:
+      'Team ReNova logo in pink featuring a breast cancer awareness ribbon forming the letter O',
   },
   {
     id: 'sakina',
@@ -210,14 +213,29 @@ function Projects() {
               {project.image ? (
                 <div
                   className={`project-media mb-3 ${
-                    project.isLogo
+                    project.isRenovaBanner
+                      ? 'project-media--renova'
+                      : project.isLogo
                       ? 'project-media--logo'
                       : project.imageContain
                       ? 'project-media--contain'
                       : ''
                   }`}
                 >
-                  {project.isLogo ? (
+                  {project.isRenovaBanner ? (
+                    <>
+                      <span className="renova-badge">{project.category}</span>
+                      <img
+                        src={project.image}
+                        alt={project.imageAlt}
+                        width="377"
+                        height="144"
+                        loading="lazy"
+                        decoding="async"
+                        className="renova-logo-img"
+                      />
+                    </>
+                  ) : project.isLogo ? (
                     <div className="logo-emblem-card">
                       <img
                         src={project.image}
@@ -347,10 +365,27 @@ function Projects() {
               {selectedProject.image && (
                 <div
                   className={`dialog-preview-media ${
-                    selectedProject.isLogo ? 'dialog-preview-media--logo' : ''
+                    selectedProject.isRenovaBanner
+                      ? 'dialog-preview-media--renova'
+                      : selectedProject.isLogo
+                      ? 'dialog-preview-media--logo'
+                      : ''
                   }`}
                 >
-                  {selectedProject.isLogo ? (
+                  {selectedProject.isRenovaBanner ? (
+                    <>
+                      <span className="renova-badge">{selectedProject.category}</span>
+                      <img
+                        src={selectedProject.image}
+                        alt={selectedProject.imageAlt}
+                        width="377"
+                        height="144"
+                        loading="lazy"
+                        decoding="async"
+                        className="renova-logo-img"
+                      />
+                    </>
+                  ) : selectedProject.isLogo ? (
                     <div className="logo-emblem-card">
                       <img
                         src={selectedProject.image}
