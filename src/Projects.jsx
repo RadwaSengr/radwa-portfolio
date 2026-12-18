@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import breastCancerImg from './assets/breast-cancer.jpg';
+import nabdLogoLight from './assets/projects/nabd-logo-light.jpeg';
 import terhalPreview from './assets/projects/terhal-preview.jpg';
 import sakinaImg from './assets/sakina.jpg';
 import wonderlandImg from './assets/wonderland.jpg';
@@ -26,8 +27,10 @@ const PROJECTS = [
     repo: 'https://github.com/iamahmedsalah/NABD',
     repoNote: 'Contributions on branch RADWA-FRONTEND',
     demo: null,
-    image: null,
-    placeholderIcon: 'fa-solid fa-heart-pulse',
+    image: nabdLogoLight,
+    isLogo: true,
+    imageAlt:
+      "Nabd AI logo featuring a pink awareness ribbon forming cradling hands and a heart symbolizing oncology and women's health care",
   },
   {
     id: 'terhal',
@@ -207,17 +210,34 @@ function Projects() {
               {project.image ? (
                 <div
                   className={`project-media mb-3 ${
-                    project.imageContain ? 'project-media--contain' : ''
+                    project.isLogo
+                      ? 'project-media--logo'
+                      : project.imageContain
+                      ? 'project-media--contain'
+                      : ''
                   }`}
                 >
-                  <img
-                    src={project.image}
-                    alt={project.imageAlt}
-                    width="480"
-                    height="300"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  {project.isLogo ? (
+                    <div className="logo-emblem-card">
+                      <img
+                        src={project.image}
+                        alt={project.imageAlt}
+                        width="400"
+                        height="400"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  ) : (
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt}
+                      width="480"
+                      height="300"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
                 </div>
               ) : (
                 <div className="project-media project-media--placeholder mb-3">
@@ -325,13 +345,30 @@ function Projects() {
 
             <div className="dialog-body">
               {selectedProject.image && (
-                <div className="dialog-preview-media">
-                  <img
-                    src={selectedProject.image}
-                    alt={selectedProject.imageAlt}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                <div
+                  className={`dialog-preview-media ${
+                    selectedProject.isLogo ? 'dialog-preview-media--logo' : ''
+                  }`}
+                >
+                  {selectedProject.isLogo ? (
+                    <div className="logo-emblem-card">
+                      <img
+                        src={selectedProject.image}
+                        alt={selectedProject.imageAlt}
+                        width="400"
+                        height="400"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  ) : (
+                    <img
+                      src={selectedProject.image}
+                      alt={selectedProject.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
                 </div>
               )}
 
