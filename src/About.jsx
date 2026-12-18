@@ -1,20 +1,72 @@
 function About() {
+  const focusAreas = [
+    'Production React & Next.js UI Architecture',
+    'TypeScript & Component Design Systems',
+    'Enterprise Dashboards & Workflow Automation',
+    'Accessible, Mobile-First Web Experiences',
+  ];
+
   return (
-    <section id="about" className="py-5 bg-body-tertiary rounded shadow-sm border border-primary mb-5">
-      <div className="container">
-        <h2 className="text-primary mb-4 text-center fw-bold">👩‍💻 About Me</h2>
-        <div className="row justify-content-center"><div className="col-lg-8 text-center">
-          <h3 className="text-primary fw-bold mb-3">Frontend React Developer</h3>
-          <p className="text-body-secondary fs-5 mb-3">Passionate Frontend Developer dedicated to crafting responsive, high-performance web applications with intuitive user experiences.</p>
-          <p className="text-body-secondary mb-4">Achieved <strong>Top 5 Finalist</strong> in the AI Hackathon for developing the <em>BreastCancerCare-AI</em> frontend. Always eager to turn ideas into clean and interactive code.</p>
-          <div className="d-flex flex-wrap gap-2 justify-content-center mt-3">
-            {['React.js', 'JavaScript (ES6+)', 'HTML5 & CSS3', 'Bootstrap 5', 'Git & GitHub'].map((skill) => <span className="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2" key={skill}>{skill}</span>)}
+    <section id="about" className="portfolio-section">
+      <div className="surface-card p-4 p-md-5">
+        <div className="row g-4 align-items-center">
+          <div className="col-lg-7">
+            <span className="section-eyebrow">About Me</span>
+            <h2 className="section-title">
+              Engineering interfaces that simplify real-world operations
+            </h2>
+            <p className="mb-3">
+              I&apos;m <strong>Radwa Usama Sengr</strong>, a Front-End Software Engineer and
+              Business Information Systems (BIS) senior (Class of 2027). I combine software
+              engineering with systems analysis to build structured, maintainable web applications.
+            </p>
+            <p className="mb-0">
+              From replacing manual spreadsheets with internal operations platforms to shipping
+              hackathon-winning AI healthcare apps and BI-driven tourism systems, I focus on clean
+              architecture, responsive layouts, and measurable usability.
+            </p>
           </div>
-          <div className="mt-4 d-flex flex-wrap gap-3 justify-content-center">
-            <a href="https://github.com/RadwaSengr" target="_blank" rel="noreferrer" className="btn btn-outline-primary fw-bold px-4"><i className="fa-brands fa-github me-2"></i>GitHub Profile</a>
-            <a href={`${import.meta.env.BASE_URL}Radwa%20Usama%20Sengr%20-%20CV%20(1).pdf`} download="Radwa_Sengr_Frontend_CV.pdf" className="btn btn-outline-secondary btn-sm fw-semibold px-3 cv-link"><i className="fa-solid fa-download me-2"></i>Download CV</a>
+
+          <div className="col-lg-5">
+            <div
+              className="p-4 rounded-4 border h-100"
+              style={{ backgroundColor: 'var(--surface-subtle)', borderColor: 'var(--border)' }}
+            >
+              <h3 className="h6 text-uppercase fw-bold text-primary mb-3">Core Engineering Focus</h3>
+              <ul className="list-unstyled d-flex flex-column gap-2 mb-4">
+                {focusAreas.map((item) => (
+                  <li key={item} className="d-flex align-items-start gap-2">
+                    <i
+                      className="fa-solid fa-circle-check text-primary mt-1"
+                      aria-hidden="true"
+                    ></i>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="d-flex flex-wrap gap-2">
+                <a
+                  href="https://github.com/RadwaSengr"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-sm btn-outline-primary"
+                >
+                  <i className="fa-brands fa-github me-2" aria-hidden="true"></i>
+                  GitHub Profile
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/radwa-s-2b4079306"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-sm btn-outline-primary"
+                >
+                  <i className="fa-brands fa-linkedin-in me-2" aria-hidden="true"></i>
+                  LinkedIn
+                </a>
+              </div>
+            </div>
           </div>
-        </div></div>
+        </div>
       </div>
     </section>
   );

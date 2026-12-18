@@ -2,71 +2,101 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-   <link rel="icon" type="image/png" href="/favicon.png" />    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Radwa Sengr | Frontend Developer Portfolio</title>
-    
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme = stored === 'light' || stored === 'dark' ? stored : null;
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = theme || 'light dark';
+          var resolved =
+            theme ||
+            (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light');
+          document.documentElement.setAttribute('data-bs-theme', resolved);
+          if (resolved === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {
+          // Ignore storage access errors in restricted contexts
+        }
+      })();
+    </script>
 
-    <style>
-      html {
-        scroll-behavior: smooth;
-      }
+    <title>Radwa Sengr | Front-End Software Engineer (React, Next.js, TypeScript)</title>
+    <meta
+      name="description"
+      content="Portfolio of Radwa Usama Sengr — Front-End Software Engineer specializing in React, Next.js, and TypeScript, and Business Information Systems (BIS) Senior (Class of 2027). Building real-world web systems, BI dashboards, and accessible interfaces."
+    />
+    <meta name="author" content="Radwa Usama Sengr" />
+    <link rel="canonical" href="https://radwasengr.github.io/radwa-portfolio/" />
+    <link rel="icon" type="image/png" href="%BASE_URL%favicon.png" />
 
-      body {
-        background-color: #fff0f5; 
-        color: #2b2b2b;
-      }
-      
-      .text-primary {
-        color: #d63384 !important; 
-      }
-      .border-primary {
-        border-color: #ffb6c1 !important; 
-      }
-      
-      .btn-outline-primary {
-        color: #d63384;
-        border-color: #d63384;
-      }
-      .btn-outline-primary:hover {
-        background-color: #d63384;
-        color: white;
-      }
+    <!-- Open Graph / LinkedIn / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://radwasengr.github.io/radwa-portfolio/" />
+    <meta property="og:title" content="Radwa Sengr | Front-End Software Engineer" />
+    <meta
+      property="og:description"
+      content="Front-End Software Engineer (React, Next.js, TypeScript) & BIS Senior (Class of 2027). Explore case studies including Nabd AI, TERHAL, and BreastCancerCare AI."
+    />
+    <meta property="og:image" content="https://radwasengr.github.io/radwa-portfolio/og-image.png" />
+    <meta property="og:site_name" content="Radwa Sengr Portfolio" />
 
-      .btn-primary {
-        background-color: #d63384 !important;
-        border-color: #d63384 !important;
-        color: white;
-      }
-      .btn-primary:hover {
-        background-color: #b8256f !important;
-        border-color: #b8256f !important;
-      }
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Radwa Sengr | Front-End Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Front-End Software Engineer (React, Next.js, TypeScript) & BIS Senior (Class of 2027). Building real-world web systems and accessible interfaces."
+    />
+    <meta name="twitter:image" content="https://radwasengr.github.io/radwa-portfolio/og-image.png" />
 
-      .btn-success {
-        background-color: #ff69b4 !important; 
-        border-color: #ff69b4 !important;
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Radwa Usama Sengr",
+        "alternateName": "Radwa Sengr",
+        "jobTitle": "Front-End Software Engineer",
+        "url": "https://radwasengr.github.io/radwa-portfolio/",
+        "sameAs": [
+          "https://github.com/RadwaSengr",
+          "https://www.linkedin.com/in/radwa-s-2b4079306"
+        ],
+        "knowsAbout": [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+          "Tailwind CSS",
+          "Bootstrap",
+          "Flutter",
+          "Power BI"
+        ]
       }
-      .btn-success:hover {
-        background-color: #d63384 !important;
-      }
+    </script>
 
-      
-      .card-hover {
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-      }
-      .card-hover:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 20px rgba(214, 51, 132, 0.15) !important;
-      }
-    </style>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
   </head>
   <body>
     <div id="root"></div>
-    
-    
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

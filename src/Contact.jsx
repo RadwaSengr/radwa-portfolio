@@ -1,57 +1,249 @@
-import { useState, useRef } from 'react';
+import { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 
+const EMAIL_ADDRESS = 'radwasengr44@gmail.com';
+
+const SOCIAL_LINKS = [
+  {
+    label: 'Email',
+    href: `mailto:${EMAIL_ADDRESS}`,
+    icon: 'fa-solid fa-envelope',
+    external: false,
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/radwa-s-2b4079306',
+    icon: 'fa-brands fa-linkedin-in',
+    external: true,
+  },
+  {
+    label: 'GitHub',
+    href: 'https://github.com/RadwaSengr',
+    icon: 'fa-brands fa-github',
+    external: true,
+  },
+  {
+    label: 'Facebook',
+    href: 'https://www.facebook.com/share/19WkpMHX4a/',
+    icon: 'fa-brands fa-facebook-f',
+    external: true,
+  },
+];
+
 function Contact() {
-  const formRef = useRef();
+  const formRef = useRef(null);
   const [formData, setFormData] = useState({ user_name: '', user_email: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState({ type: 'idle', message: '' });
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [copied, setCopied] = useState(false);
 
-  const handleChange = (event) => setFormData({ ...formData, [event.target.name]: event.target.value });
+  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+  const isEmailJsConfigured = Boolean(
+    serviceId &&
+      templateId &&
+      publicKey &&
+      serviceId !== 'YOUR_SERVICE_ID' &&
+      templateId !== 'YOUR_TEMPLATE_ID' &&
+      publicKey !== 'YOUR_PUBLIC_KEY'
+  );
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    setLoading(true);
-    setError('');
-    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'YOUR_SERVICE_ID';
-    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID';
-    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'YOUR_PUBLIC_KEY';
+  const handleChange = (e) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
 
-    if (serviceId === 'YOUR_SERVICE_ID') {
-      setTimeout(() => { setSubmitted(true); setLoading(false); }, 600);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL_ADDRESS);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      window.location.href = `mailto:${EMAIL_ADDRESS}`;
+    }
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const form = formRef.current;
+    if (form && !form.checkValidity()) {
+      form.reportValidity();
       return;
     }
 
-    emailjs.sendForm(serviceId, templateId, formRef.current, publicKey)
-      .then(() => { setSubmitted(true); setLoading(false); })
-      .catch(() => { setError('Something went wrong. Please try again.'); setLoading(false); });
+    if (!isEmailJsConfigured) {
+      const subject = encodeURIComponent(
+        `Portfolio Inquiry from ${formData.user_name.trim()}`
+      );
+      const body = encodeURIComponent(
+        `Name: ${formData.user_name.trim()}\nEmail: ${formData.user_email.trim()}\n\n${formData.message.trim()}`
+      );
+      window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
+      setStatus({
+        type: 'info',
+        message: `Opening your email client to send this message to ${EMAIL_ADDRESS}. You can also copy the email address above.`,
+      });
+      return;
+    }
+
+    setLoading(true);
+    setStatus({ type: 'idle', message: '' });
+
+    emailjs
+      .sendForm(serviceId, templateId, formRef.current, publicKey)
+      .then(() => {
+        setStatus({
+          type: 'success',
+          message: `Thank you, ${formData.user_name || 'Friend'}! Your message has been sent.`,
+        });
+        setFormData({ user_name: '', user_email: '', message: '' });
+        setLoading(false);
+      })
+      .catch(() => {
+        setStatus({
+          type: 'error',
+          message: `Could not send via form right now. Please email me directly at ${EMAIL_ADDRESS}.`,
+        });
+        setLoading(false);
+      });
   };
 
   return (
-    <section id="contact" className="py-5 bg-body-tertiary rounded shadow-sm border border-primary mb-5">
-      <div className="container px-3">
-        <h2 className="text-primary mb-2 text-center fw-bold">Get In Touch 📬</h2>
-        <p className="text-center text-body-secondary mb-4">Feel free to reach out via the contact form or connect with me directly.</p>
-
-        <div className="contact-socials d-flex flex-wrap justify-content-center gap-3 mb-5" aria-label="Social links">
-          <a href="mailto:radwasengr44@gmail.com" className="btn btn-outline-primary rounded-pill px-3"><i className="fa-solid fa-envelope me-2"></i>Email</a>
-          <a href="https://www.linkedin.com/in/radwa-s-2b4079306" target="_blank" rel="noreferrer" className="btn btn-outline-primary rounded-pill px-3"><i className="fa-brands fa-linkedin-in me-2"></i>LinkedIn</a>
-          <a href="https://github.com/RadwaSengr" target="_blank" rel="noreferrer" className="btn btn-outline-primary rounded-pill px-3"><i className="fa-brands fa-github me-2"></i>GitHub</a>
-          <a href="https://www.facebook.com/share/19WkpMHX4a/" target="_blank" rel="noreferrer" className="btn btn-outline-primary rounded-pill px-3"><i className="fa-brands fa-facebook-f me-2"></i>Facebook</a>
+    <section id="contact" className="portfolio-section">
+      <div className="surface-card p-4 p-md-5">
+        <div className="section-header text-center mb-4">
+          <span className="section-eyebrow">Contact</span>
+          <h2 className="section-title">Get In Touch</h2>
+          <p className="section-subtitle">
+            Open to front-end software engineering roles, internships, and collaborative web
+            projects.
+          </p>
         </div>
 
-        {submitted ? (
-          <div className="alert alert-success text-center fw-bold">Thank you, <strong>{formData.user_name || 'Friend'}</strong>! Your message has been sent successfully.</div>
-        ) : (
-          <form ref={formRef} onSubmit={handleSubmit} className="contact-form col-md-10 mx-auto p-4 border rounded border-primary-subtle bg-body shadow-sm">
-            {error && <div className="alert alert-danger mb-3">{error}</div>}
-            <div className="mb-3"><label className="form-label text-body fw-bold">Your Name:</label><input type="text" name="user_name" className="form-control border-primary-subtle" placeholder="Enter your name" value={formData.user_name} onChange={handleChange} required /></div>
-            <div className="mb-3"><label className="form-label text-body fw-bold">Your Email:</label><input type="email" name="user_email" className="form-control border-primary-subtle" placeholder="name@example.com" value={formData.user_email} onChange={handleChange} required /></div>
-            <div className="mb-4"><label className="form-label text-body fw-bold">Message:</label><textarea name="message" className="form-control border-primary-subtle" rows="4" placeholder="Write your message here..." value={formData.message} onChange={handleChange} required></textarea></div>
-            <button type="submit" className="btn btn-primary w-100 fw-bold py-2" disabled={loading}>{loading ? 'Sending...' : 'Send Message 🚀'}</button>
-          </form>
-        )}
+        <div
+          className="contact-socials d-flex flex-wrap justify-content-center gap-2 mb-4"
+          aria-label="Contact and social links"
+        >
+          {SOCIAL_LINKS.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noreferrer' : undefined}
+              className="btn btn-sm btn-outline-primary rounded-pill px-3 py-2"
+            >
+              <i className={`${link.icon} me-2`} aria-hidden="true"></i>
+              {link.label}
+            </a>
+          ))}
+
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            className="btn btn-sm btn-navy rounded-pill px-3 py-2"
+            aria-live="polite"
+          >
+            <i
+              className={`fa-solid ${copied ? 'fa-check' : 'fa-copy'} me-2`}
+              aria-hidden="true"
+            ></i>
+            {copied ? 'Email Copied!' : `Copy ${EMAIL_ADDRESS}`}
+          </button>
+        </div>
+
+        <form
+          ref={formRef}
+          onSubmit={handleSubmit}
+          className="col-lg-8 mx-auto p-4 rounded-4 border"
+          style={{ backgroundColor: 'var(--surface-subtle)', borderColor: 'var(--border)' }}
+        >
+          {status.type === 'success' && (
+            <div className="alert alert-success mb-3" role="status">
+              {status.message}
+            </div>
+          )}
+          {status.type === 'info' && (
+            <div className="alert alert-info mb-3" role="status">
+              {status.message}
+            </div>
+          )}
+          {status.type === 'error' && (
+            <div className="alert alert-danger mb-3" role="alert">
+              {status.message}
+            </div>
+          )}
+
+          <div className="mb-3">
+            <label htmlFor="contact-name" className="form-label fw-semibold">
+              Your Name
+            </label>
+            <input
+              id="contact-name"
+              type="text"
+              name="user_name"
+              autoComplete="name"
+              className="form-control"
+              placeholder="Enter your name"
+              value={formData.user_name}
+              onChange={handleChange}
+              minLength={2}
+              required
+            />
+            <div className="field-error">Please enter your name (at least 2 characters).</div>
+          </div>
+
+          <div className="mb-3">
+            <label htmlFor="contact-email" className="form-label fw-semibold">
+              Your Email
+            </label>
+            <input
+              id="contact-email"
+              type="email"
+              name="user_email"
+              autoComplete="email"
+              className="form-control"
+              placeholder="name@example.com"
+              value={formData.user_email}
+              onChange={handleChange}
+              required
+            />
+            <div className="field-error">Please enter a valid email address (e.g. you@example.com).</div>
+          </div>
+
+          <div className="mb-4">
+            <label htmlFor="contact-message" className="form-label fw-semibold">
+              Message
+            </label>
+            <textarea
+              id="contact-message"
+              name="message"
+              className="form-control"
+              rows="4"
+              placeholder="Write your message here..."
+              value={formData.message}
+              onChange={handleChange}
+              minLength={10}
+              required
+            ></textarea>
+            <div className="field-error">Please enter a message (at least 10 characters).</div>
+          </div>
+
+          <button type="submit" className="btn btn-primary w-100 py-2" disabled={loading}>
+            {loading ? (
+              'Sending...'
+            ) : isEmailJsConfigured ? (
+              <>
+                <i className="fa-solid fa-paper-plane me-2" aria-hidden="true"></i>
+                Send Message
+              </>
+            ) : (
+              <>
+                <i className="fa-solid fa-envelope-open-text me-2" aria-hidden="true"></i>
+                Compose Email
+              </>
+            )}
+          </button>
+        </form>
       </div>
     </section>
   );

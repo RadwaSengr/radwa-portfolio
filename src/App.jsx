@@ -1,46 +1,102 @@
-import { useState, useEffect } from 'react';
-import Navbar from './Navbar';
-import Home from './Home';
+import { useEffect, useState } from 'react';
 import About from './About';
-import Education from './Education';
-import Skills from './Skills';
-import Experience from './Experience';
 import Certificates from './Certificates';
-import Projects from './Projects';
 import Contact from './Contact';
-import ScrollToTop from './ScrollToTop';
+import Education from './Education';
+import Experience from './Experience';
 import Footer from './Footer';
+import Home from './Home';
+import Navbar from './Navbar';
+import Projects from './Projects';
+import ScrollToTop from './ScrollToTop';
+import Skills from './Skills';
+
+function getSystemTheme() {
+  if (typeof window !== 'undefined' && window.matchMedia) {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  return 'light';
+}
+
+function getStoredTheme() {
+  try {
+    const stored = localStorage.getItem('theme');
+    return stored === 'light' || stored === 'dark' ? stored : null;
+  } catch {
+    return null;
+  }
+}
 
 function App() {
-  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'light');
+  const [storedTheme, setStoredTheme] = useState(getStoredTheme);
+  const [systemTheme, setSystemTheme] = useState(getSystemTheme);
+
+  const resolvedTheme = storedTheme ?? systemTheme;
 
   useEffect(() => {
-    localStorage.setItem('theme', theme);
-    if (theme === 'dark') {
+    const media = window.matchMedia?.('(prefers-color-scheme: dark)');
+    if (!media) return;
+    const onMediaChange = (e) => setSystemTheme(e.matches ? 'dark' : 'light');
+    media.addEventListener('change', onMediaChange);
+    return () => media.removeEventListener('change', onMediaChange);
+  }, []);
+
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (e.key === 'theme') {
+        setStoredTheme(e.newValue === 'light' || e.newValue === 'dark' ? e.newValue : null);
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
+  useEffect(() => {
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta) {
+      meta.content = storedTheme ?? 'light dark';
+    }
+    document.documentElement.setAttribute('data-bs-theme', resolvedTheme);
+    if (resolvedTheme === 'dark') {
       document.documentElement.setAttribute('data-theme', 'dark');
-      document.documentElement.setAttribute('data-bs-theme', 'dark');
     } else {
       document.documentElement.removeAttribute('data-theme');
-      document.documentElement.setAttribute('data-bs-theme', 'light');
     }
     document.documentElement.dir = 'ltr';
     document.documentElement.lang = 'en';
-  }, [theme]);
+  }, [storedTheme, resolvedTheme]);
 
-  const toggleTheme = () => setTheme((previousTheme) => previousTheme === 'light' ? 'dark' : 'light');
+  const toggleTheme = () => {
+    const target = resolvedTheme === 'dark' ? 'light' : 'dark';
+    try {
+      if (target === systemTheme) {
+        localStorage.removeItem('theme');
+        setStoredTheme(null);
+      } else {
+        localStorage.setItem('theme', target);
+        setStoredTheme(target);
+      }
+    } catch {
+      setStoredTheme(target);
+    }
+  };
 
   return (
     <div className="d-flex flex-column min-vh-100">
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
 
-      <main className="container my-4 flex-grow-1">
+      <Navbar theme={resolvedTheme} toggleTheme={toggleTheme} />
+
+      <main id="main-content" className="container flex-grow-1" style={{ maxWidth: '1160px' }}>
         <Home />
         <About />
-        <Education />
-        <Skills />
         <Experience />
-        <Certificates />
         <Projects />
+        <Skills />
+        <Education />
+        <Certificates />
         <Contact />
       </main>
 
@@ -49,7 +105,5 @@ function App() {
     </div>
   );
 }
-
-App.displayName = 'App';
 
 export default App;

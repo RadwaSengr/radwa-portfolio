@@ -1,153 +1,120 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+
+const SKILL_CATEGORIES = {
+  frontend: {
+    title: 'Front-End',
+    icon: 'fa-laptop-code',
+    items: [
+      { name: 'HTML5', icon: 'fa-brands fa-html5 text-danger' },
+      { name: 'CSS3', icon: 'fa-brands fa-css3-alt text-primary' },
+      { name: 'JavaScript (ES6+)', icon: 'fa-brands fa-js text-warning' },
+      { name: 'TypeScript', icon: 'fa-solid fa-code text-info' },
+      { name: 'React', icon: 'fa-brands fa-react text-info' },
+      { name: 'Next.js', icon: 'fa-solid fa-n' },
+      { name: 'Vite', icon: 'fa-solid fa-bolt text-warning' },
+      { name: 'Tailwind CSS', icon: 'fa-solid fa-wind text-info' },
+      { name: 'Bootstrap', icon: 'fa-brands fa-bootstrap text-primary' },
+    ],
+  },
+  mobileAndLanguages: {
+    title: 'Mobile & Languages',
+    icon: 'fa-code',
+    items: [
+      { name: 'Flutter', icon: 'fa-solid fa-mobile-screen-button text-info' },
+      { name: 'Dart', icon: 'fa-solid fa-bullseye text-primary' },
+      { name: 'Python', icon: 'fa-brands fa-python text-warning' },
+      { name: 'C++', icon: 'fa-solid fa-c text-primary' },
+      { name: 'C#', icon: 'fa-solid fa-hashtag text-primary' },
+      { name: 'Java', icon: 'fa-brands fa-java text-danger' },
+      { name: 'SQL', icon: 'fa-solid fa-database text-info' },
+    ],
+  },
+  dataDesignTools: {
+    title: 'Data, Design & Tools',
+    icon: 'fa-screwdriver-wrench',
+    items: [
+      { name: 'Power BI', icon: 'fa-solid fa-chart-column text-warning' },
+      { name: 'Git', icon: 'fa-brands fa-git-alt text-danger' },
+      { name: 'GitHub', icon: 'fa-brands fa-github' },
+      { name: 'Figma', icon: 'fa-brands fa-figma text-primary' },
+      { name: 'Systems Analysis (ERD, DFD, UML)', icon: 'fa-solid fa-diagram-project text-success' },
+    ],
+  },
+};
 
 function Skills() {
   const [activeTab, setActiveTab] = useState('all');
 
-  const categories = {
-    languages: {
-      title: 'Programming Languages',
-      icon: 'fa-code',
-      items: [
-        ['JavaScript', 'fa-brands fa-js text-warning'],
-        ['TypeScript', 'fa-solid fa-code text-info'],
-        ['C#', 'fa-solid fa-hashtag text-purple'],
-        ['C++', 'fa-solid fa-c text-primary'],
-        ['Java', 'fa-brands fa-java text-danger'],
-        ['Python', 'fa-brands fa-python text-warning'],
-      ]
-    },
-    frontend: {
-      title: 'Frontend Basics & Frameworks',
-      icon: 'fa-laptop-code',
-      items: [
-        ['HTML5', 'fa-brands fa-html5 text-danger'],
-        ['CSS3', 'fa-brands fa-css3-alt text-primary'],
-        ['React', 'fa-brands fa-react text-info'],
-        ['Next.js', 'fa-solid fa-n text-body'],
-        ['Bootstrap', 'fa-brands fa-bootstrap text-purple'],
-        ['Responsive Web Design', 'fa-solid fa-mobile-screen text-success'],
-        ['Web Development', 'fa-solid fa-globe text-primary'],
-      ]
-    },
-    backend: {
-      title: 'Backend & DB',
-      icon: 'fa-server',
-      items: [
-        ['REST APIs', 'fa-solid fa-gears text-warning'],
-        ['.NET Basics', 'fa-solid fa-network-wired text-primary'],
-        ['MS SQL Server', 'fa-solid fa-database text-danger'],
-        ['MySQL', 'fa-solid fa-database text-info'],
-      ]
-    },
-    tools: {
-      title: 'Tools & Concepts',
-      icon: 'fa-wrench',
-      items: [
-        ['Git & GitHub', 'fa-brands fa-github text-body'],
-        ['VS Code', 'fa-solid fa-code text-primary'],
-        ['Postman', 'fa-solid fa-paper-plane text-warning'],
-        ['OOP', 'fa-solid fa-cubes-stacked text-success'],
-      ]
-    },
-    soft: {
-      title: 'Soft Skills',
-      icon: 'fa-users',
-      items: [
-        ['Problem Solving', 'fa-solid fa-puzzle-piece text-warning'],
-        ['Teamwork', 'fa-solid fa-people-group text-info'],
-        ['Communication', 'fa-solid fa-comments text-success'],
-        ['Adaptability', 'fa-solid fa-sliders text-primary'],
-        ['Fast Learning', 'fa-solid fa-bolt text-warning'],
-        ['Work Ethic', 'fa-solid fa-briefcase text-secondary'],
-        ['Time Management', 'fa-solid fa-clock text-danger'],
-        ['Presentation', 'fa-solid fa-display text-primary']
-      ]
-    }
-  };
-
-  const getAllSkills = () => {
-    let all = [];
-    Object.values(categories).forEach(cat => {
-      all = [...all, ...cat.items];
-    });
-    return all;
-  };
-
-  const getDisplayedSkills = () => {
-    if (activeTab === 'all') return getAllSkills();
-    return categories[activeTab] ? categories[activeTab].items : [];
-  };
+  const displayedGroups =
+    activeTab === 'all'
+      ? Object.entries(SKILL_CATEGORIES)
+      : [[activeTab, SKILL_CATEGORIES[activeTab]]];
 
   return (
-    <section id="skills" className="py-5 my-5">
-      <div className="container">
-        
-        {/* Header Section */}
-        <div className="text-center mb-5">
-          <span 
-            className="badge fw-semibold px-3 py-2 rounded-pill mb-2"
-            style={{ backgroundColor: 'var(--accent-bg)', color: 'var(--accent)' }}
-          >
-            My Expertise
-          </span>
-          <h2 className="fw-bold display-6" style={{ color: 'var(--text-h)' }}>Skills & Technologies</h2>
-          <p style={{ color: 'var(--text)', maxWidth: '600px' }} className="mx-auto">
-            A overview of the technical tools, frameworks, and personal skills I use to build web applications.
-          </p>
-        </div>
-
-        {/* Category Navigation Tabs */}
-        <div className="d-flex justify-content-center flex-wrap gap-2 mb-5">
-          <button
-            onClick={() => setActiveTab('all')}
-            className={`btn btn-sm px-3 py-2 rounded-pill fw-bold ${
-              activeTab === 'all' ? 'btn-primary' : 'btn-outline-primary'
-            }`}
-          >
-            <i className="fa-solid fa-border-all me-2"></i>All Skills
-          </button>
-
-          {Object.keys(categories).map((key) => (
-            <button
-              key={key}
-              onClick={() => setActiveTab(key)}
-              className={`btn btn-sm px-3 py-2 rounded-pill fw-bold ${
-                activeTab === key ? 'btn-primary' : 'btn-outline-primary'
-              }`}
-            >
-              <i className={`fa-solid ${categories[key].icon} me-2`}></i>
-              {categories[key].title}
-            </button>
-          ))}
-        </div>
-
-        {/* Skills Cards Grid */}
-        <div className="row g-3 justify-content-center">
-          {getDisplayedSkills().map(([name, iconClass], index) => (
-            <div className="col-6 col-sm-4 col-md-3 col-lg-2" key={index}>
-              <div 
-                className="card skill-card card-hover border rounded-4 p-3 text-center d-flex flex-column align-items-center justify-content-center h-100"
-                style={{ 
-                  backgroundColor: 'var(--code-bg)', 
-                  borderColor: 'var(--border)' 
-                }}
-              >
-                <i className={`${iconClass} fs-1 mb-2`} aria-hidden="true"></i>
-                <span className="fw-bold text-center" style={{ color: 'var(--text-h)', fontSize: '0.95rem' }}>
-                  {name}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-
+    <section id="skills" className="portfolio-section">
+      <div className="section-header text-center">
+        <span className="section-eyebrow">Technical Stack</span>
+        <h2 className="section-title">Skills &amp; Technologies</h2>
+        <p className="section-subtitle">
+          Production front-end frameworks, mobile &amp; systems languages, and BI/design tooling.
+        </p>
       </div>
 
-      <style>{`
-        .text-purple {
-          color: #6f42c1 !important;
-        }
-      `}</style>
+      <div
+        className="d-flex justify-content-center flex-wrap gap-2 mb-4"
+        role="tablist"
+        aria-label="Filter skills by category"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'all'}
+          onClick={() => setActiveTab('all')}
+          className={`btn btn-sm px-3 py-2 rounded-pill ${
+            activeTab === 'all' ? 'btn-primary' : 'btn-outline-primary'
+          }`}
+        >
+          <i className="fa-solid fa-border-all me-2" aria-hidden="true"></i>
+          All Categories
+        </button>
+
+        {Object.entries(SKILL_CATEGORIES).map(([key, category]) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === key}
+            key={key}
+            onClick={() => setActiveTab(key)}
+            className={`btn btn-sm px-3 py-2 rounded-pill ${
+              activeTab === key ? 'btn-primary' : 'btn-outline-primary'
+            }`}
+          >
+            <i className={`fa-solid ${category.icon} me-2`} aria-hidden="true"></i>
+            {category.title}
+          </button>
+        ))}
+      </div>
+
+      <div className="d-flex flex-column gap-4">
+        {displayedGroups.map(([key, group]) => (
+          <div className="surface-card p-4" key={key}>
+            <h3 className="h6 text-uppercase fw-bold text-primary mb-3 d-flex align-items-center gap-2">
+              <i className={`fa-solid ${group.icon}`} aria-hidden="true"></i>
+              <span>{group.title}</span>
+            </h3>
+            <div className="row g-3">
+              {group.items.map((skill) => (
+                <div className="col-6 col-md-4 col-lg-3" key={skill.name}>
+                  <div className="skill-chip h-100">
+                    <i className={skill.icon} aria-hidden="true"></i>
+                    <span>{skill.name}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
