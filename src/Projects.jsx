@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import breastCancerImg from './assets/breast-cancer.jpg';
-import nabdLogoLight from './assets/projects/nabd-logo-light.jpeg';
-import renovaLogo from './assets/projects/renova-logo.png';
-import terhalPreview from './assets/projects/terhal-preview.jpg';
-import sakinaImg from './assets/sakina.jpg';
-import wonderlandImg from './assets/wonderland.jpg';
+import breastCancerImg from './assets/breast-cancer.webp';
+import nabdLogoLight from './assets/projects/nabd-logo-light.webp';
+import renovaLogo from './assets/projects/renova-logo.webp';
+import terhalPreview from './assets/projects/terhal-preview.webp';
+import sakinaImg from './assets/sakina.webp';
+import wonderlandImg from './assets/wonderland.webp';
 
 const PROJECTS = [
   {

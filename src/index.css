@@ -429,6 +429,10 @@ a.btn-outline-primary:hover {
   border-radius: 1.5rem;
   background: linear-gradient(135deg, var(--navy-900), var(--accent));
   box-shadow: var(--shadow-accent);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
 }
 
 .profile-frame img {
@@ -437,8 +441,21 @@ a.btn-outline-primary:hover {
   height: 260px;
   border-radius: 1.15rem;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center;
   background-color: var(--surface-subtle);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+
+.profile-frame__shield {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  border-radius: inherit;
+  z-index: 2;
 }
 
 .hero-metrics {

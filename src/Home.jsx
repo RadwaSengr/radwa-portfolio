@@ -1,4 +1,4 @@
-import profilePic from './assets/Radwa-Sengr.jpeg';
+import profilePic from './assets/radwa-sengr.webp';
 import { CV_FILE_NAME, CV_URL, PROFILE } from './data/profile';
 
 function Home({ onOpenCv }) {
@@ -68,14 +68,22 @@ function Home({ onOpenCv }) {
           </div>
 
           <div className="col-lg-5 text-center">
-            <div className="profile-frame">
+            <div
+              className="profile-frame"
+              draggable={false}
+              onContextMenu={(e) => e.preventDefault()}
+            >
               <img
                 src={profilePic}
                 alt="Portrait of Radwa Usama Sengr, Frontend Developer"
                 width="260"
                 height="260"
+                loading="eager"
+                decoding="async"
                 fetchPriority="high"
+                draggable={false}
               />
+              <span className="profile-frame__shield" aria-hidden="true"></span>
             </div>
           </div>
         </div>
