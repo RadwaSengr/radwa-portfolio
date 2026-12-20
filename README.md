@@ -2,7 +2,7 @@
 
 Personal portfolio of **Radwa Usama Sengr** — Frontend Developer specializing in React, Next.js, TypeScript, and JavaScript, and Business Information Systems (BIS) undergraduate (expected September 2027). Built to showcase bilingual web interfaces, full-stack booking & clinic systems, and verified technical credentials.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-radwasengr.github.io-9e1b32?style=for-the-badge)](https://radwa-sengr.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-radwa-sengr.vercel.app-9e1b32?style=for-the-badge)](https://radwa-sengr.vercel.app/)
 [![React](https://img.shields.io/badge/React-19.2-20232a?style=for-the-badge&logo=react&logoColor=61dafb)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8.2-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952b3?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
