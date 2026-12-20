@@ -1,5 +1,8 @@
+import aiHackathonsImg from '../assets/certificates/ai-hackathons-excellence-2026.webp';
 import creativaBootcampImg from '../assets/certificates/creativa-frontend-bootcamp-2026.jpg';
+import genaiHackathonImg from '../assets/certificates/genai-open-agent-hackathon-2026.webp';
 import itiCs50Img from '../assets/certificates/iti-cs50-2024.webp';
+import ngiFlutterImg from '../assets/certificates/ngi-fl-001-flutter-internship.webp';
 
 /**
  * Centralized certifications dataset (strict newest-first order).
@@ -27,12 +30,14 @@ export const CERTIFICATIONS = [
     dateBadge: 'Oct – Nov 2026',
     duration: '30 hours',
     highlight: 'ID: NGI-FL-001',
-    refLabel: 'Certificate ID: NGI-FL-001',
+    refLabel: null,
     badges: ['30 Hours', 'Internship', 'NGI-FL-001'],
     type: 'pdf',
     url: baseCertUrl('ngi-fl-001-flutter-internship.pdf'),
     downloadName: 'Radwa-Sengr-NGI-FL-001-Flutter-Internship.pdf',
-    previewImage: null,
+    previewImage: ngiFlutterImg,
+    imageAlt:
+      'NextGen Institute Certificate of Completion awarded to Radwa Usama Muhammed Sengr for the 30-hour Flutter Development Internship Program (ID: NGI-FL-001)',
     summary:
       'Completed 30 hours of practical Flutter development training covering UI/UX implementation, Dart fundamentals, and interactive mobile screen flows.',
   },
@@ -48,12 +53,14 @@ export const CERTIFICATIONS = [
     dateBadge: 'Oct 2026',
     duration: null,
     highlight: 'Team ReNova · Vibe Coding',
-    refLabel: 'Certificate Ref: CERT-2026-8JSET',
+    refLabel: 'File Ref: CERT-2026-8JSET',
     badges: ['Team ReNova', 'Vibe Coding', 'Oct 22 – 27, 2026'],
     type: 'pdf',
     url: baseCertUrl('genai-open-agent-hackathon-2026.pdf'),
     downloadName: 'Radwa-Sengr-GenAI-Open-Agent-Hackathon-2026.pdf',
-    previewImage: null,
+    previewImage: genaiHackathonImg,
+    imageAlt:
+      'GENAI.WORKS Certificate of Participation awarded to Radwa Sengr (Team ReNova) for the GenAI Open Agent Hackathon, 22-27 October 2026',
     summary:
       'Participated in the GenAI Open Agent Hackathon in October 2026 with Team ReNova, exploring, experimenting, and building with AI through vibe coding.',
   },
@@ -69,7 +76,7 @@ export const CERTIFICATIONS = [
     dateBadge: 'Sep 2026',
     duration: '35 hours',
     highlight: 'Dated Sep 20, 2026 · Ref: 0001',
-    refLabel: 'Ref: 0001',
+    refLabel: null,
     badges: ['35 Hours', 'Bootcamp', 'Ref: 0001'],
     type: 'image',
     url: creativaBootcampImg,
@@ -98,7 +105,9 @@ export const CERTIFICATIONS = [
     type: 'pdf',
     url: baseCertUrl('ai-hackathons-excellence-2026.pdf'),
     downloadName: 'Radwa-Sengr-AI-Hackathons-Excellence-2026.pdf',
-    previewImage: null,
+    previewImage: aiHackathonsImg,
+    imageAlt:
+      'Certificate of Excellence awarded to Radwa Sengr for Best Participant and Top 5 teams in the 40-hour AI Hackathons at Creativa Hub Damanhour',
     summary:
       'Recognized for outstanding performance, active involvement, and exceptional contribution as Best Participant in the 40-hour AI Hackathons (Top 5 Teams).',
   },

@@ -1,8 +1,8 @@
 # Radwa Usama Sengr — Frontend Developer Portfolio
 
-Personal portfolio of **Radwa Usama Sengr** — Frontend Developer specializing in React, Next.js, TypeScript, and JavaScript, and Business Information Systems (BIS) undergraduate (expected September 2027). Built to showcase bilingual web interfaces, full-stack booking & clinic systems, and hackathon projects.
+Personal portfolio of **Radwa Usama Sengr** — Frontend Developer specializing in React, Next.js, TypeScript, and JavaScript, and Business Information Systems (BIS) undergraduate (expected September 2027). Built to showcase bilingual web interfaces, full-stack booking & clinic systems, and verified technical credentials.
 
-[![Live Site](https://img.shields.io/badge/Live_Site-radwasengr.github.io-9e1b32?style=for-the-badge)](https://radwasengr.github.io/radwa-portfolio/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-radwasengr.github.io-9e1b32?style=for-the-badge)](https://radwasengr.github.io/radwa-portfolio/)
 [![React](https://img.shields.io/badge/React-19.2-20232a?style=for-the-badge&logo=react&logoColor=61dafb)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8.2-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952b3?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
@@ -12,28 +12,13 @@ Personal portfolio of **Radwa Usama Sengr** — Frontend Developer specializing 
 
 ---
 
-## Preview
-
-<!--
-Add desktop and mobile screenshots to docs/screenshots/ and uncomment below:
-<p align="center">
-  <img src="docs/screenshots/desktop.png" alt="Radwa Usama Sengr Portfolio — Desktop View" width="72%" />
-  <img src="docs/screenshots/mobile.png" alt="Radwa Usama Sengr Portfolio — Mobile View" width="24%" />
-</p>
--->
-
-> Full-page portfolio screenshots are not yet committed. Recommended captures: `docs/screenshots/desktop.png` (1280×800) and `docs/screenshots/mobile.png` (375×812).
-
----
-
 ## Overview & Key Features
 
-- **Unified Document Preview Modal (`<DocumentPreviewModal />`):** Shared React Portal modal (`document.body`) powering both the CV (`<CvPreviewModal />` wrapper) and all 5 certificates. Renders inline PDF `<iframe>` previews on desktop with graceful mobile summary cards + full-width **Open Full PDF** / **Download PDF** CTAs, and renders landscape/portrait certificate images cleanly with `object-fit: contain` (including a collapsible 8-module breakdown for ITI CS50). Supports `Escape` / backdrop dismissal, scroll locking, and focus restoration.
+- **CV & Certificate Preview Modals (`<CvPreviewModal />` & `<DocumentPreviewModal />`):** React Portal modals (`document.body`) supporting inline PDF viewing (`<iframe>`) on desktop, WebP/image certificate previews, mobile-native summary/thumbnail fallbacks with full-width **Open** & **Download** CTAs, `Escape` / backdrop dismissal, scroll locking, and focus restoration.
 - **Project Case-Study Modals:** Interactive project cards paired with a native accessible `<dialog>` Case-Study modal detailing role, problem statement, key features, tech stack, and verified GitHub / Live Demo links.
 - **Persistent Light & Dark Theme:** System-aware color scheme (`prefers-color-scheme`) with a navbar toggle persisted in `localStorage`, synced across tabs, and guarded against flash of unstyled content (FOUC) via an inline head script.
 - **Sticky Navigation & Active Section Tracking:** Responsive Bootstrap navbar with `IntersectionObserver`-based active section highlighting, mobile menu, and `Escape` key dismissal.
-- **SEO & Accessibility:** Canonical URL, meta description, Open Graph and Twitter Card tags, JSON-LD `Person` schema, skip-to-content link, semantic landmarks, `prefers-reduced-motion` support, `fetchPriority="high"` on the hero portrait, and `loading="lazy"` on below-the-fold project images.
-- **Transparent Contact Flow:** One-click email copy action, `:user-invalid` / `:user-valid` field validation, optional EmailJS integration (via `VITE_EMAILJS_*` environment variables), and a pre-filled `mailto:` fallback.
+- **Optimized Media & Accessibility:** WebP project/certificate visuals, physically cropped portrait with EXIF stripped and anti-drag/long-press shield, semantic landmarks, skip-to-content link, `prefers-reduced-motion` support, SEO/Open Graph/JSON-LD metadata, and transparent EmailJS/`mailto:` contact flow with one-click email copy.
 
 ---
 
@@ -50,13 +35,15 @@ Add desktop and mobile screenshots to docs/screenshots/ and uncomment below:
 
 ---
 
-## Tech Stack
+## Credentials & Certifications
 
-- **Core Front-End:** React 19, JavaScript (ES6+), HTML5, CSS3
-- **Styling & UI:** Bootstrap 5.3, custom CSS variables (burgundy/crimson & navy palette), Font Awesome 6.5, Google Fonts (`Plus Jakarta Sans`, `Inter`)
-- **Integrations:** `@emailjs/browser` (optional form delivery via environment variables)
-- **Build, Quality & Deployment:** Vite 8, ESLint 10 (`@eslint/js`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`), `gh-pages`
-- **Skills Showcased:** React, Next.js, TypeScript, Tailwind CSS, Node.js, Express, SQLite, JWT, SQL, Power BI, Git, GitHub, Figma, Flutter, Dart, Python, C/C++, C#, Java, Systems Analysis (ERD, DFD, UML)
+*(Ordered newest-first, matching `src/data/certifications.js`)*
+
+1. **Certificate of Completion — Flutter Development Internship Program** *(Oct 1 – Nov 1, 2026 · 30 hours)* — NextGen Institute (NGI) · `ID: NGI-FL-001`
+2. **Certificate of Participation — GenAI Open Agent Hackathon 2026 (Team ReNova)** *(Oct 22 – 27, 2026)* — GENAI.WORKS · `File Ref: CERT-2026-8JSET`
+3. **Certificate of Attendance — Front-end Bootcamp** *(Sep 15 – 20, 2026 · 35 hours)* — Creativa Hub Damanhour (ICEALEX · ITIDA · TIEC) · `Ref: 0001`
+4. **Certificate of Excellence — Best Participant Award (AI Hackathons)** *(Aug 16 – 20, 2026 · 40 hours)* — Instant Software Solutions · Orange Digital Center Egypt · Creativa Hub Damanhour · ITIDA · TIEC · `Top 5 Teams`
+5. **CS50: Introduction to Computer Science** *(Jul 1 – Aug 16, 2024 · 162 hours)* — Information Technology Institute (ITI)
 
 ---
 
@@ -64,51 +51,45 @@ Add desktop and mobile screenshots to docs/screenshots/ and uncomment below:
 
 ```text
 radwa-portfolio/
-├── public/                              # Static assets served at base URL
-│   ├── certificates/                    # Verified PDF certificates (NGI, GenAI.Works, AI Hackathons)
+├── public/
+│   ├── certificates/                    # Downloadable & previewable certificate PDFs
 │   ├── favicon.png                      # Site favicon
 │   └── Radwa-Sengr-CV.pdf               # Downloadable resume (single source of truth)
 ├── src/
-│   ├── assets/                          # Bundled portrait, project & certificate visuals
-│   │   ├── certificates/                # Bundled Creativa & ITI CS50 certificate images
-│   │   └── projects/                    # Nabd AI, Team ReNova & TERHAL visuals
+│   ├── assets/
+│   │   ├── certificates/                # WebP/JPG certificate preview images
+│   │   ├── projects/                    # Nabd AI, Team ReNova & TERHAL visuals (WebP)
+│   │   └── *.webp                       # Cropped portrait & project screenshots
 │   ├── components/
-│   │   ├── CvPreviewModal.jsx           # Thin CV wrapper around DocumentPreviewModal
-│   │   └── DocumentPreviewModal.jsx     # Unified accessible PDF & image preview modal
+│   │   ├── CvPreviewModal.jsx           # CV preview modal wrapper
+│   │   └── DocumentPreviewModal.jsx     # Shared accessible PDF/image preview modal
 │   ├── data/
-│   │   ├── certifications.js            # Centralized 5-certificate dataset (newest-first)
+│   │   ├── certifications.js            # Centralized certifications data & preview imports
 │   │   └── profile.js                   # Centralized profile info, CV_URL & CV_META
-│   ├── About.jsx                        # Summary & core engineering focus
-│   ├── App.jsx                          # Root layout, theme state & shared CV modal state
-│   ├── Certificates.jsx                 # Certifications & hackathon recognition
-│   ├── Contact.jsx                      # Social links, copy-email & EmailJS/mailto form
-│   ├── Education.jsx                    # BIS degree & relevant coursework
-│   ├── Experience.jsx                   # Frontend Developer & NextGen Flutter internship
-│   ├── Footer.jsx                       # Site footer
-│   ├── Home.jsx                         # Hero section, View/Download CV CTAs & portrait
-│   ├── Navbar.jsx                       # Sticky navigation, scroll spy & theme toggle
-│   ├── Projects.jsx                     # Project grid & native <dialog> case-study modal
-│   ├── ScrollToTop.jsx                  # Floating scroll-to-top button
-│   ├── Skills.jsx                       # Filterable technical skill & language badges
-│   ├── index.css                        # Design tokens, dark/light themes & responsive rules
-│   └── main.jsx                         # React entry point & Bootstrap bundle import
-├── .gitignore                           # Ignores node_modules, dist, local & env files
-├── eslint.config.js                     # Flat ESLint configuration
-├── index.html                           # Document shell, SEO meta tags & JSON-LD schema
-├── package.json                         # Dependencies and npm scripts
-└── vite.config.js                       # Vite configuration (base: '/radwa-portfolio/')
+│   ├── About.jsx
+│   ├── App.jsx
+│   ├── Certificates.jsx
+│   ├── Contact.jsx
+│   ├── Education.jsx
+│   ├── Experience.jsx
+│   ├── Footer.jsx
+│   ├── Home.jsx
+│   ├── Navbar.jsx
+│   ├── Projects.jsx
+│   ├── ScrollToTop.jsx
+│   ├── Skills.jsx
+│   ├── index.css
+│   └── main.jsx
+├── eslint.config.js
+├── index.html
+├── package.json
+├── vercel.json
+└── vite.config.js
 ```
 
 ---
 
-## Getting Started
-
-### Prerequisites
-
-- **Node.js** compatible with Vite 8 (Node.js `20.19+` or `22.12+` recommended)
-- **npm**
-
-### Local Setup
+## Getting Started (Local Setup)
 
 ```bash
 git clone https://github.com/RadwaSengr/radwa-portfolio.git
@@ -125,31 +106,27 @@ npm run dev
 | `npm run build` | Build the production bundle into `dist/` |
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run ESLint across the project |
-| `npm run deploy` | Run `predeploy` (`npm run build`) and publish `dist/` via `gh-pages` |
-
-### Optional EmailJS Environment Variables
-
-```env
-VITE_EMAILJS_SERVICE_ID=your_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_template_id
-VITE_EMAILJS_PUBLIC_KEY=your_public_key
-```
+| `npm run deploy` | Run `predeploy` (`npm run build`) and publish `dist/` to GitHub Pages |
 
 ---
 
 ## How to Update the CV
 
-All **View CV** and **Download CV** triggers read from `CV_URL` and `CV_META` in `src/data/profile.js`:
-
-1. Replace `public/Radwa-Sengr-CV.pdf` using the **exact same filename**.
-2. Update `CV_META` (`pages`, `updated`) in `src/data/profile.js` if the page count or date changed.
-3. Run `npm run deploy` to rebuild and publish to GitHub Pages.
+1. Replace `public/Radwa-Sengr-CV.pdf` keeping the **exact same filename**.
+2. Update `CV_META` (`pages`, `updated`) in `src/data/profile.js` if needed.
+3. Run `npm run deploy` (or push to `main` for Vercel) to publish.
 
 ---
 
 ## Deployment (GitHub Pages)
 
-Configured in `vite.config.js` with `base: '/radwa-portfolio/'`. Run `npm run deploy` to trigger `predeploy` (`npm run build`) and publish `dist/` to the `gh-pages` branch.
+Configured in `vite.config.js` with `base: process.env.VERCEL ? '/' : '/radwa-portfolio/'`:
+
+```bash
+npm run deploy
+```
+
+This runs `predeploy` (`npm run build`) and publishes `dist/` to the `gh-pages` branch for `https://radwasengr.github.io/radwa-portfolio/`.
 
 ---
 
@@ -159,9 +136,3 @@ Configured in `vite.config.js` with `base: '/radwa-portfolio/'`. Run `npm run de
 - **GitHub:** [github.com/RadwaSengr](https://github.com/RadwaSengr)
 - **LinkedIn:** [linkedin.com/in/radwasengr](https://www.linkedin.com/in/radwasengr)
 - **Email:** [radwasengr44@gmail.com](mailto:radwasengr44@gmail.com)
-
----
-
-## License
-
-Personal portfolio repository. All rights reserved © Radwa Usama Sengr.
