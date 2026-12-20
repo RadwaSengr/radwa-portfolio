@@ -16,6 +16,7 @@ const EXPERIENCE_ITEMS = [
     organization: 'NextGen Institute',
     period: 'Oct – Nov 2026',
     icon: 'fa-solid fa-mobile-screen-button',
+    certificateId: 'ngi-flutter-internship',
     highlights: [
       'Built a four-screen food-delivery app in Flutter and Figma: onboarding, login, a home dashboard with food categories and popular items, and item pages with an add-to-cart flow.',
       'Worked in Dart and Flutter, and owned the UI and UX so the experience stayed polished and interactive across all four screens.',
@@ -23,7 +24,7 @@ const EXPERIENCE_ITEMS = [
   },
 ];
 
-function Experience() {
+function Experience({ onOpenCertificate }) {
   return (
     <section id="experience" className="portfolio-section">
       <div className="section-header text-center">
@@ -71,6 +72,19 @@ function Experience() {
                   </li>
                 ))}
               </ul>
+
+              {item.certificateId && (
+                <div className="mt-auto pt-3">
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-outline-primary"
+                    onClick={() => onOpenCertificate?.(item.certificateId)}
+                  >
+                    <i className="fa-solid fa-certificate me-1" aria-hidden="true"></i>
+                    Certificate
+                  </button>
+                </div>
+              )}
             </article>
           </div>
         ))}

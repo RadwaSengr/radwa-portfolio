@@ -28,7 +28,7 @@ Add desktop and mobile screenshots to docs/screenshots/ and uncomment below:
 
 ## Overview & Key Features
 
-- **CV Preview Modal (`<CvPreviewModal />`):** React Portal modal (`document.body`) with an inline PDF viewer (`<iframe>`) on desktop, a mobile-native resume summary card with full-width **Open Full PDF** / **Download CV** CTAs on touch/mobile viewports, optional `src/assets/cv-preview.*` thumbnail support, `Escape` / backdrop dismissal, scroll locking, and focus restoration.
+- **Unified Document Preview Modal (`<DocumentPreviewModal />`):** Shared React Portal modal (`document.body`) powering both the CV (`<CvPreviewModal />` wrapper) and all 5 certificates. Renders inline PDF `<iframe>` previews on desktop with graceful mobile summary cards + full-width **Open Full PDF** / **Download PDF** CTAs, and renders landscape/portrait certificate images cleanly with `object-fit: contain` (including a collapsible 8-module breakdown for ITI CS50). Supports `Escape` / backdrop dismissal, scroll locking, and focus restoration.
 - **Project Case-Study Modals:** Interactive project cards paired with a native accessible `<dialog>` Case-Study modal detailing role, problem statement, key features, tech stack, and verified GitHub / Live Demo links.
 - **Persistent Light & Dark Theme:** System-aware color scheme (`prefers-color-scheme`) with a navbar toggle persisted in `localStorage`, synced across tabs, and guarded against flash of unstyled content (FOUC) via an inline head script.
 - **Sticky Navigation & Active Section Tracking:** Responsive Bootstrap navbar with `IntersectionObserver`-based active section highlighting, mobile menu, and `Escape` key dismissal.
@@ -65,14 +65,18 @@ Add desktop and mobile screenshots to docs/screenshots/ and uncomment below:
 ```text
 radwa-portfolio/
 ├── public/                              # Static assets served at base URL
+│   ├── certificates/                    # Verified PDF certificates (NGI, GenAI.Works, AI Hackathons)
 │   ├── favicon.png                      # Site favicon
 │   └── Radwa-Sengr-CV.pdf               # Downloadable resume (single source of truth)
 ├── src/
-│   ├── assets/                          # Bundled portrait & project visuals
+│   ├── assets/                          # Bundled portrait, project & certificate visuals
+│   │   ├── certificates/                # Bundled Creativa & ITI CS50 certificate images
 │   │   └── projects/                    # Nabd AI, Team ReNova & TERHAL visuals
 │   ├── components/
-│   │   └── CvPreviewModal.jsx           # Accessible PDF preview modal + mobile fallback
+│   │   ├── CvPreviewModal.jsx           # Thin CV wrapper around DocumentPreviewModal
+│   │   └── DocumentPreviewModal.jsx     # Unified accessible PDF & image preview modal
 │   ├── data/
+│   │   ├── certifications.js            # Centralized 5-certificate dataset (newest-first)
 │   │   └── profile.js                   # Centralized profile info, CV_URL & CV_META
 │   ├── About.jsx                        # Summary & core engineering focus
 │   ├── App.jsx                          # Root layout, theme state & shared CV modal state

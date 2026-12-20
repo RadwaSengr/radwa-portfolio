@@ -3,6 +3,8 @@ import About from './About';
 import Certificates from './Certificates';
 import Contact from './Contact';
 import CvPreviewModal from './components/CvPreviewModal';
+import DocumentPreviewModal from './components/DocumentPreviewModal';
+import { CERTIFICATIONS_BY_ID } from './data/certifications';
 import Education from './Education';
 import Experience from './Experience';
 import Footer from './Footer';
@@ -32,9 +34,16 @@ function App() {
   const [storedTheme, setStoredTheme] = useState(getStoredTheme);
   const [systemTheme, setSystemTheme] = useState(getSystemTheme);
   const [isCvOpen, setIsCvOpen] = useState(false);
+  const [activeCertificate, setActiveCertificate] = useState(null);
 
   const openCvModal = () => setIsCvOpen(true);
   const closeCvModal = () => setIsCvOpen(false);
+  const openCertificateModal = (certOrId) => {
+    const resolved =
+      typeof certOrId === 'string' ? CERTIFICATIONS_BY_ID[certOrId] : certOrId;
+    if (resolved) setActiveCertificate(resolved);
+  };
+  const closeCertificateModal = () => setActiveCertificate(null);
 
   const resolvedTheme = storedTheme ?? systemTheme;
 
@@ -97,15 +106,20 @@ function App() {
       <main id="main-content" className="container flex-grow-1" style={{ maxWidth: '1160px' }}>
         <Home onOpenCv={openCvModal} />
         <About onOpenCv={openCvModal} />
-        <Experience />
-        <Projects />
+        <Experience onOpenCertificate={openCertificateModal} />
+        <Projects onOpenCertificate={openCertificateModal} />
         <Skills />
         <Education />
-        <Certificates />
+        <Certificates onOpenCertificate={openCertificateModal} />
         <Contact onOpenCv={openCvModal} />
       </main>
 
       <CvPreviewModal isOpen={isCvOpen} onClose={closeCvModal} />
+      <DocumentPreviewModal
+        isOpen={Boolean(activeCertificate)}
+        onClose={closeCertificateModal}
+        documentItem={activeCertificate}
+      />
       <ScrollToTop />
       <Footer />
     </div>

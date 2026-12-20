@@ -76,6 +76,7 @@ const PROJECTS = [
     tech: ['React', 'TypeScript', 'Vite', 'Express / tRPC', 'RAG Workflow'],
     repo: 'https://github.com/RadwaSengr/breast-cancer-care-ai',
     demo: 'https://radwasengr.github.io/breast-cancer-care-ai',
+    certificateId: 'ai-hackathons-excellence',
     image: breastCancerImg,
     imageAlt: 'BreastCancerCare-AI bilingual patient education web application preview',
   },
@@ -98,6 +99,7 @@ const PROJECTS = [
     tech: ['Team Lead', 'Frontend', 'UI/UX', 'Healthcare RAG'],
     repo: null,
     demo: null,
+    certificateId: 'genai-open-agent-hackathon',
     image: renovaLogo,
     isRenovaBanner: true,
     imageAlt:
@@ -147,7 +149,7 @@ const PROJECTS = [
   },
 ];
 
-function Projects() {
+function Projects({ onOpenCertificate }) {
   const [selectedProject, setSelectedProject] = useState(null);
   const dialogRef = useRef(null);
   const pointerStartedOutsideRef = useRef(false);
@@ -312,6 +314,18 @@ function Projects() {
                     </a>
                   )}
 
+                  {project.certificateId && (
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-outline-primary"
+                      onClick={() => onOpenCertificate?.(project.certificateId)}
+                      aria-label={`View certificate for ${project.name}`}
+                    >
+                      <i className="fa-solid fa-certificate me-1" aria-hidden="true"></i>
+                      Certificate
+                    </button>
+                  )}
+
                   {project.repo && (
                     <a
                       href={project.repo}
@@ -442,6 +456,20 @@ function Projects() {
             </div>
 
             <div className="dialog-footer">
+              {selectedProject.certificateId && (
+                <button
+                  type="button"
+                  className="btn btn-sm btn-outline-primary"
+                  onClick={() => {
+                    const certId = selectedProject.certificateId;
+                    dialogRef.current?.close();
+                    onOpenCertificate?.(certId);
+                  }}
+                >
+                  <i className="fa-solid fa-certificate me-1" aria-hidden="true"></i>
+                  Certificate
+                </button>
+              )}
               {selectedProject.repo && (
                 <a
                   href={selectedProject.repo}
