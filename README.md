@@ -2,13 +2,13 @@
 
 Personal portfolio of **Radwa Usama Sengr** — Frontend Developer specializing in React, Next.js, TypeScript, and JavaScript, and Business Information Systems (BIS) undergraduate (expected September 2027). Built to showcase bilingual web interfaces, full-stack booking & clinic systems, and verified technical credentials.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-radwasengr.github.io-9e1b32?style=for-the-badge)](https://radwasengr.github.io/radwa-portfolio/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-radwa--sengr.vercel.app-9e1b32?style=for-the-badge)](https://radwa-sengr.vercel.app/)
 [![React](https://img.shields.io/badge/React-19.2-20232a?style=for-the-badge&logo=react&logoColor=61dafb)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8.2-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952b3?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
 [![ESLint](https://img.shields.io/badge/ESLint-10.9-4b32c3?style=for-the-badge&logo=eslint&logoColor=white)](https://eslint.org/)
 
-[**Live Site**](https://radwasengr.github.io/radwa-portfolio/) · [**GitHub**](https://github.com/RadwaSengr) · [**LinkedIn**](https://www.linkedin.com/in/radwasengr) · [**Email**](mailto:radwasengr44@gmail.com)
+[**Live Site**](https://radwa-sengr.vercel.app/) · [**GitHub**](https://github.com/RadwaSengr) · [**LinkedIn**](https://www.linkedin.com/in/radwasengr) · [**Email**](mailto:radwasengr44@gmail.com)
 
 ---
 
@@ -132,7 +132,7 @@ This runs `predeploy` (`npm run build`) and publishes `dist/` to the `gh-pages` 
 
 ## Contact
 
-- **Portfolio:** [radwasengr.github.io/radwa-portfolio](https://radwasengr.github.io/radwa-portfolio/)
+- **Portfolio:** [radwa-sengr.vercel.app](https://radwa-sengr.vercel.app/)
 - **GitHub:** [github.com/RadwaSengr](https://github.com/RadwaSengr)
 - **LinkedIn:** [linkedin.com/in/radwasengr](https://www.linkedin.com/in/radwasengr)
 - **Email:** [radwasengr44@gmail.com](mailto:radwasengr44@gmail.com)
