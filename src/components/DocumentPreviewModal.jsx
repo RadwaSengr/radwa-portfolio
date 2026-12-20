@@ -40,6 +40,7 @@ function detectMobileOrTouchPdfFallback() {
 function DocumentPreviewModal({ isOpen, onClose, documentItem }) {
   const [isMobileFallback, setIsMobileFallback] = useState(detectMobileOrTouchPdfFallback);
   const [loadedUrl, setLoadedUrl] = useState(null);
+  const dialogRef = useRef(null);
   const closeButtonRef = useRef(null);
   const previousFocusRef = useRef(null);
   const titleId = useId();
@@ -66,7 +67,11 @@ function DocumentPreviewModal({ isOpen, onClose, documentItem }) {
     }
 
     const focusTimer = requestAnimationFrame(() => {
-      closeButtonRef.current?.focus();
+      try {
+        dialogRef.current?.focus({ preventScroll: true });
+      } catch {
+        dialogRef.current?.focus();
+      }
     });
 
     const handleKeyDown = (e) => {
@@ -116,6 +121,8 @@ function DocumentPreviewModal({ isOpen, onClose, documentItem }) {
       onClick={handleBackdropClick}
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         className={`cv-modal-shell ${isPdf && isMobileFallback ? 'cv-modal-shell--mobile' : ''} ${
           isImage ? 'cv-modal-shell--image' : ''
         }`}
@@ -125,16 +132,16 @@ function DocumentPreviewModal({ isOpen, onClose, documentItem }) {
       >
         {/* Header Toolbar */}
         <div className="cv-modal-header">
-          <div className="d-flex align-items-center gap-2 gap-sm-3 min-w-0">
+          <div className="cv-modal-header__main">
             <div className="cv-modal-icon" aria-hidden="true">
               <i className={headerIcon}></i>
             </div>
-            <div className="min-w-0">
-              <h2 id={titleId} className="h6 mb-0 text-truncate fw-bold">
+            <div className="cv-modal-title-wrap">
+              <h2 id={titleId} className="cv-modal-title h6 mb-0 fw-bold">
                 {documentItem.title}
               </h2>
               {badges.length > 0 ? (
-                <div className="d-flex align-items-center flex-wrap gap-1 mt-1">
+                <div className="cv-modal-badges d-flex align-items-center flex-wrap gap-1 mt-1">
                   {badges.map((badge) => (
                     <span key={badge} className="doc-modal-badge">
                       {badge}
@@ -147,7 +154,7 @@ function DocumentPreviewModal({ isOpen, onClose, documentItem }) {
             </div>
           </div>
 
-          <div className="d-flex align-items-center gap-2 flex-shrink-0">
+          <div className="cv-modal-header__actions d-flex align-items-center gap-2 flex-shrink-0">
             {!(isPdf && isMobileFallback) && (
               <>
                 <a
@@ -250,16 +257,13 @@ function DocumentPreviewModal({ isOpen, onClose, documentItem }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="cv-mobile-thumb-link"
+                aria-label={`${openLabel} — ${documentItem.title}`}
               >
                 <img
                   src={documentItem.previewImage}
                   alt={documentItem.imageAlt || `Preview thumbnail of ${documentItem.title}`}
                   className="cv-mobile-thumb"
                 />
-                <span className="cv-mobile-thumb-cue">
-                  <i className="fa-solid fa-magnifying-glass-plus me-1" aria-hidden="true"></i>
-                  Tap to open full PDF
-                </span>
               </a>
             ) : (
               <div className="cv-mobile-summary-card">
