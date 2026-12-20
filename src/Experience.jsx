@@ -6,7 +6,7 @@ const EXPERIENCE_ITEMS = [
     period: '2026 – Present',
     icon: 'fa-solid fa-laptop-code',
     highlights: [
-      'Building an internal web management system with modular, role-based UI views for operational tracking and financial workflows.',
+      'Moved operational tracking and financial workflows into one modular system with role-based views per team.',
       'Replaced error-prone spreadsheet entry with structured, validated web forms and searchable data tables.',
     ],
   },
@@ -18,8 +18,8 @@ const EXPERIENCE_ITEMS = [
     icon: 'fa-solid fa-mobile-screen-button',
     certificateId: 'ngi-flutter-internship',
     highlights: [
-      'Built a four-screen food-delivery app in Flutter and Figma: onboarding, login, a home dashboard with food categories and popular items, and item pages with an add-to-cart flow.',
-      'Worked in Dart and Flutter, and owned the UI and UX so the experience stayed polished and interactive across all four screens.',
+      'Delivered a working four-screen food-delivery app in Flutter, designed in Figma: onboarding, login, a home dashboard with food categories and popular items, and item pages with add-to-cart.',
+      'Owned the UI and UX across all four screens, keeping the flow consistent in Dart and Flutter.',
     ],
   },
 ];

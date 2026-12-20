@@ -11,7 +11,7 @@ export const CV_URL = `${import.meta.env.BASE_URL}${CV_FILE_NAME}`;
 export const CV_META = {
   pages: '1 page',
   format: 'PDF',
-  updated: 'December 2026',
+  updated: 'Dec 20, 2026',
   role: 'Frontend Developer — React, Next.js & TypeScript',
 };
 
@@ -24,7 +24,7 @@ export const PROFILE = {
   email: 'radwasengr44@gmail.com',
   linkedin: 'https://www.linkedin.com/in/radwasengr',
   github: 'https://github.com/RadwaSengr',
-  portfolio: 'https://radwasengr.github.io/radwa-portfolio/',
+  portfolio: 'https://radwa-sengr.vercel.app',
   highlights: [
     'BIS Undergraduate at BHI (Expected Sep 2027)',
     'Frontend Developer building modular role-based web systems (2026 – Present)',

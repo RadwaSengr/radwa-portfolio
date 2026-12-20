@@ -18,10 +18,9 @@ const PROJECTS = [
     problem:
       "Oncology and women's-health clinics need role-specific operational views and clear analytics to coordinate patient flow and clinical workflows.",
     summary:
-      "Frontend of an oncology and women's-health clinic system (graduation project) with role-based views for clinicians, admins, and support staff, plus BI dashboards and RAG-assisted clinical guidance.",
+      "Split an oncology and women's-health clinic system (graduation project) into role-based views for clinicians, admins, and support staff, with BI dashboards for patient flow and clinic metrics.",
     features: [
-      'Role-based views for clinicians, admins, and support staff.',
-      'BI dashboards for patient flow and clinic metrics.',
+      "Split an oncology and women's-health clinic system (graduation project) into role-based views for clinicians, admins, and support staff, with BI dashboards for patient flow and clinic metrics.",
       'Built in Next.js, TypeScript, and Tailwind CSS with RAG-assisted clinical guidance (branch RADWA-FRONTEND).',
     ],
     tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'BI Dashboards', 'RAG'],
@@ -43,42 +42,19 @@ const PROJECTS = [
     problem:
       'Tourism platforms require role-enforced booking, dynamic promo validation, inventory release rules, and administrative revenue visibility.',
     summary:
-      'Bilingual Arabic/English booking platform for hotels and guided tours with JWT auth, live EGP pricing, QR e-vouchers, 48-hour auto-cancellation, and an admin console backed by a 43-check test script.',
+      'Opened a single bilingual Arabic/English booking platform to guests, customers, and admins, with live EGP pricing, QR e-vouchers, a 48-hour auto-cancellation rule, and an admin console backed by a 43-check automated test script.',
     features: [
-      'Guest, customer, and admin roles enforced through JWT authentication and bcrypt-hashed passwords.',
-      'Booking engine with live EGP pricing, server-validated promo codes, QR e-vouchers, and a 48-hour cancellation rule that releases room inventory automatically.',
-      'Admin console with revenue analytics and an audit log, backed by a 43-check automated test script.',
+      'Opened a single bilingual Arabic/English booking platform to guests, customers, and admins, with roles enforced through JWT authentication and bcrypt-hashed passwords.',
+      'Made booking self-service end to end: live EGP pricing, server-validated promo codes, QR e-vouchers, and a 48-hour cancellation rule that releases room inventory automatically.',
+      'Added an admin console with revenue analytics and an audit trail, backed by a 43-check automated test script.',
     ],
     tech: ['Node.js', 'Express', 'SQLite', 'JWT Auth', 'bcrypt', 'Bilingual AR/EN'],
     repo: 'https://github.com/RadwaSengr/TERHAL-Hotel-and-Tourism-System',
-    demo: 'https://radwasengr.github.io/TERHAL-Hotel-and-Tourism-System',
+    demo: 'https://terhal-hotel-and-tourism-system.vercel.app',
     image: terhalPreview,
     imageContain: true,
     imageAlt:
       'TERHAL Hotel and Tourism Management System Arabic hero interface showing destination search bar, Egypt coastal backdrop, and login controls',
-  },
-  {
-    id: 'breast-cancer-care-ai',
-    name: 'BreastCancerCare-AI',
-    subtitle: 'Top 5 Finalist, National AI Hackathon',
-    period: 'Aug 2026',
-    statusBadge: 'Top 5 Finalist',
-    category: 'AI Healthcare · Bilingual',
-    role: 'Frontend Developer',
-    problem:
-      'Patients need accessible, trustworthy bilingual breast-cancer educational guidance delivered cleanly on any device.',
-    summary:
-      "Frontend of a bilingual breast-cancer education app shipped within the hackathon deadline, working with the team's Express/tRPC backend and retrieval workflow.",
-    features: [
-      "Shipped responsive bilingual frontend working with the team's Express/tRPC backend and retrieval workflow.",
-      'Team placed in the Top 5 of a national hackathon organized by ITIDA, TIEC, Orange Digital Center Egypt, Creativa Innovation Hubs, and Instant Software Solutions.',
-    ],
-    tech: ['React', 'TypeScript', 'Vite', 'Express / tRPC', 'RAG Workflow'],
-    repo: 'https://github.com/RadwaSengr/breast-cancer-care-ai',
-    demo: 'https://radwasengr.github.io/breast-cancer-care-ai',
-    certificateId: 'ai-hackathons-excellence',
-    image: breastCancerImg,
-    imageAlt: 'BreastCancerCare-AI bilingual patient education web application preview',
   },
   {
     id: 'genai-renova',
@@ -91,10 +67,9 @@ const PROJECTS = [
     problem:
       'Patient-care workflows require clear, intuitive interfaces paired with accurate retrieval-augmented generation.',
     summary:
-      "Led Team ReNova through the GenAI Open Agent Hackathon (22–27 October 2026) and built the frontend of the team's healthcare RAG system, owning UI/UX and working on the retrieval side.",
+      "Led team ReNova through the GenAI Open Agent Hackathon (22–27 October 2026): built the frontend of the team's healthcare RAG system, owned UI/UX, and worked the retrieval side for patient-care workflows.",
     features: [
-      'Led Team ReNova through the GenAI Open Agent Hackathon (22–27 October 2026).',
-      "Built the frontend of the team's healthcare RAG system, owning UI/UX and working on the retrieval side for patient-care workflows.",
+      "Led team ReNova through the GenAI Open Agent Hackathon (22–27 October 2026): built the frontend of the team's healthcare RAG system, owned UI/UX, and worked the retrieval side for patient-care workflows.",
     ],
     tech: ['Team Lead', 'Frontend', 'UI/UX', 'Healthcare RAG'],
     repo: null,
@@ -106,27 +81,6 @@ const PROJECTS = [
       'Team ReNova logo in pink featuring a breast cancer awareness ribbon forming the letter O',
   },
   {
-    id: 'sakina',
-    name: 'SAKINA — Natural-Stone Storefront',
-    subtitle: 'Bilingual Arabic/English RTL E-Commerce',
-    period: 'Sep 2026',
-    category: 'E-Commerce · RTL',
-    role: 'Frontend Developer & UI Designer',
-    problem:
-      'Artisanal natural-stone storefronts need seamless Arabic/English RTL layouts, smooth shopping flows, and clear owner order management.',
-    summary:
-      'Arabic/English storefront with RTL layouts featuring collection and stone-detail pages, shopping bag, checkout, and an owner order-management interface.',
-    features: [
-      'Built Arabic/English storefront with RTL layouts: collection and stone-detail pages, shopping bag, checkout, and owner order-management interface.',
-      'Owned the responsive layouts and visual design across desktop and mobile.',
-    ],
-    tech: ['React', 'TypeScript', 'Vite', 'RTL Layouts', 'Responsive UI'],
-    repo: 'https://github.com/RadwaSengr/SAKINA-NaturalStones',
-    demo: 'https://radwasengr.github.io/SAKINA-NaturalStones',
-    image: sakinaImg,
-    imageAlt: 'SAKINA Natural-Stone Storefront bilingual e-commerce preview',
-  },
-  {
     id: 'wonderland',
     name: 'Wonder Land Restaurant',
     subtitle: 'Ordering, Reservations & Staff Admin Site',
@@ -136,16 +90,59 @@ const PROJECTS = [
     problem:
       'Restaurants need an integrated web experience for menu browsing, reservations, order tracking, and staff management.',
     summary:
-      'Restaurant site with menu, gallery, cart and checkout, order tracking, table reservations, and a staff admin interface; documented with UML use-case, class, and sequence diagrams.',
+      'Delivered a restaurant site covering menu, gallery, cart and checkout, order tracking and table reservations, plus a staff admin interface, documented with UML use-case, class, and sequence diagrams.',
     features: [
-      'Menu, gallery, cart and checkout, order tracking, table reservations, and staff admin interface.',
-      'Documented with UML use-case, class, and sequence diagrams.',
+      'Delivered a restaurant site covering menu, gallery, cart and checkout, order tracking and table reservations, plus a staff admin interface, documented with UML use-case, class, and sequence diagrams.',
     ],
     tech: ['HTML5', 'CSS3', 'JavaScript', 'UML Diagrams'],
     repo: 'https://github.com/RadwaSengr/wonder-land-restaurant',
-    demo: 'https://radwasengr.github.io/wonder-land-restaurant',
+    demo: 'https://wonder-land-restaurant.vercel.app',
     image: wonderlandImg,
     imageAlt: 'Wonder Land Restaurant website preview',
+  },
+  {
+    id: 'sakina',
+    name: 'SAKINA — Natural-Stone Storefront',
+    subtitle: 'Bilingual Arabic/English RTL E-Commerce',
+    period: 'Sep 2026',
+    category: 'E-Commerce · RTL',
+    role: 'Frontend Developer & UI Designer',
+    problem:
+      'Artisanal natural-stone storefronts need seamless Arabic/English RTL layouts, smooth shopping flows, and clear owner order management.',
+    summary:
+      'Shipped a bilingual Arabic/English storefront with RTL layouts: collection and stone-detail pages, shopping bag, checkout, and the owner order-management interface.',
+    features: [
+      'Shipped a bilingual Arabic/English storefront with RTL layouts: collection and stone-detail pages, shopping bag, checkout, and the owner order-management interface.',
+      'Owned the responsive layouts and visual design across desktop and mobile.',
+    ],
+    tech: ['React', 'TypeScript', 'Vite', 'RTL Layouts', 'Responsive UI'],
+    repo: 'https://github.com/RadwaSengr/SAKINA-NaturalStones',
+    demo: 'https://sakina-naturalstones.vercel.app',
+    image: sakinaImg,
+    imageAlt: 'SAKINA Natural-Stone Storefront bilingual e-commerce preview',
+  },
+  {
+    id: 'breast-cancer-care-ai',
+    name: 'BreastCancerCare-AI',
+    subtitle: 'Top 5 Finalist, National AI Hackathon',
+    period: 'Aug 2026',
+    statusBadge: 'Top 5 Finalist',
+    category: 'AI Healthcare · Bilingual',
+    role: 'Frontend Developer',
+    problem:
+      'Patients need accessible, trustworthy bilingual breast-cancer educational guidance delivered cleanly on any device.',
+    summary:
+      "Shipped the bilingual frontend behind the team's Top 5 finish in a national AI hackathon, built against the team's Express/tRPC backend and retrieval workflow.",
+    features: [
+      "Shipped the bilingual frontend behind the team's Top 5 finish in a national AI hackathon, built against the team's Express/tRPC backend and retrieval workflow.",
+      'Team placed in the Top 5 of a national hackathon organized by ITIDA, TIEC, Orange Digital Center Egypt, Creativa Innovation Hubs, and Instant Software Solutions.',
+    ],
+    tech: ['React', 'TypeScript', 'Vite', 'Express / tRPC', 'RAG Workflow'],
+    repo: 'https://github.com/RadwaSengr/breast-cancer-care-ai',
+    demo: 'https://breast-cancer-care-ai.vercel.app',
+    certificateId: 'ai-hackathons-excellence',
+    image: breastCancerImg,
+    imageAlt: 'BreastCancerCare-AI bilingual patient education web application preview',
   },
 ];
 
