@@ -8,7 +8,7 @@ Personal portfolio of **Radwa Usama Sengr** — Frontend Developer specializing 
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952b3?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
 [![ESLint](https://img.shields.io/badge/ESLint-10.9-4b32c3?style=for-the-badge&logo=eslint&logoColor=white)](https://eslint.org/)
 
-[**Live Site**](https://radwasengr.github.io/radwa-portfolio/) · [**GitHub**](https://github.com/RadwaSengr) · [**LinkedIn**](https://www.linkedin.com/in/radwasengr) · [**Email**](mailto:radwasengr44@gmail.com)
+[**Live Site**](https://radwa-sengr.vercel.app/) · [**GitHub**](https://github.com/RadwaSengr) · [**LinkedIn**](https://www.linkedin.com/in/radwasengr) · [**Email**](mailto:radwasengr44@gmail.com)
 
 ---
 
@@ -132,7 +132,7 @@ This runs `predeploy` (`npm run build`) and publishes `dist/` to the `gh-pages` 
 
 ## Contact
 
-- **Portfolio:** [radwasengr.github.io/radwa-portfolio](https://radwa-sengr.vercel.app/)
+- **Portfolio:** [radwa-sengr.vercel.app](https://radwa-sengr.vercel.app/)
 - **GitHub:** [github.com/RadwaSengr](https://github.com/RadwaSengr)
 - **LinkedIn:** [linkedin.com/in/radwasengr](https://www.linkedin.com/in/radwasengr)
 - **Email:** [radwasengr44@gmail.com](mailto:radwasengr44@gmail.com)
