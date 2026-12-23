@@ -3,60 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
-    <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem('theme');
-          var theme = stored === 'light' || stored === 'dark' ? stored : null;
-          var meta = document.querySelector('meta[name="color-scheme"]');
-          if (meta) meta.content = theme || 'light dark';
-          var resolved =
-            theme ||
-            (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light');
-          document.documentElement.setAttribute('data-bs-theme', resolved);
-          if (resolved === 'dark') {
-            document.documentElement.setAttribute('data-theme', 'dark');
-          }
-        } catch (e) {
-          // Ignore storage access errors in restricted contexts
-        }
-      })();
-    </script>
+    <meta name="theme-color" content="#0C0C0C" />
 
-    <title>Radwa Usama Sengr | Frontend Developer (React, Next.js &amp; TypeScript)</title>
+    <title>Radwa Sengr -- Frontend Developer</title>
     <meta
       name="description"
-      content="Portfolio of Radwa Usama Sengr — Frontend Developer &amp; Business Information Systems (BIS) undergraduate (graduating Sep 2027) building bilingual, responsive interfaces in React, Next.js, TypeScript, and JavaScript."
+      content="Portfolio of Radwa Sengr — Frontend Developer specializing in React, Next.js, and TypeScript, and Business Information Systems (BIS) undergraduate (Class of 2027) building fast, bilingual web systems."
     />
     <meta name="author" content="Radwa Usama Sengr" />
-    <link rel="canonical" href="https://radwa-sengr.vercel.app/" />
+    <link rel="canonical" href="https://radwa-sengr.vercel.app" />
     <link rel="icon" type="image/png" sizes="256x256" href="%BASE_URL%favicon.png?v=2" />
     <link rel="apple-touch-icon" href="%BASE_URL%favicon.png?v=2" />
 
-    <!-- Open Graph / LinkedIn / WhatsApp -->
+    <!-- Open Graph / Social -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://radwa-sengr.vercel.app/" />
-    <meta property="og:title" content="Radwa Usama Sengr | Frontend Developer" />
+    <meta property="og:url" content="https://radwa-sengr.vercel.app" />
+    <meta property="og:title" content="Radwa Sengr -- Frontend Developer" />
     <meta
       property="og:description"
-      content="Frontend Developer (React, Next.js &amp; TypeScript) &amp; BIS undergraduate (Sep 2027). Top 5 National AI Hackathon finalist and Team ReNova lead. Explore Nabd AI, TERHAL, Wonder Land, SAKINA, and BreastCancerCare-AI."
+      content="React, Next.js & TypeScript Frontend Developer & BIS undergraduate (Class of 2027). Top 5 National AI Hackathon finalist and Team ReNova lead crafting fast, bilingual web systems."
     />
-    <meta property="og:image" content="https://radwa-sengr.vercel.app/og-image.png" />
+    <meta property="og:image" content="https://radwa-sengr.vercel.app/favicon.png" />
     <meta property="og:site_name" content="Radwa Sengr Portfolio" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Radwa Usama Sengr | Frontend Developer" />
+    <meta name="twitter:title" content="Radwa Sengr -- Frontend Developer" />
     <meta
       name="twitter:description"
-      content="Frontend Developer (React, Next.js &amp; TypeScript) &amp; BIS undergraduate (Sep 2027) building bilingual, responsive web interfaces."
+      content="React, Next.js & TypeScript Frontend Developer & BIS undergraduate (Class of 2027) building fast, bilingual web systems."
     />
-    <meta name="twitter:image" content="https://radwa-sengr.vercel.app/og-image.png" />
+    <meta name="twitter:image" content="https://radwa-sengr.vercel.app/favicon.png" />
 
-    <!-- JSON-LD Structured Data -->
+    <!-- JSON-LD Person Schema -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -64,7 +43,18 @@
         "name": "Radwa Usama Sengr",
         "alternateName": "Radwa Sengr",
         "jobTitle": "Frontend Developer",
-        "url": "https://radwa-sengr.vercel.app/",
+        "url": "https://radwa-sengr.vercel.app",
+        "email": "mailto:radwasengr44@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Damanhour",
+          "addressRegion": "Beheira",
+          "addressCountry": "EG"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "High Institute of Engineering and Technology (BHI), El Beheira"
+        },
         "sameAs": [
           "https://github.com/RadwaSengr",
           "https://www.linkedin.com/in/radwasengr"
@@ -75,32 +65,28 @@
           "TypeScript",
           "JavaScript",
           "Tailwind CSS",
-          "Bootstrap",
+          "RTL & Bilingual Interfaces",
           "Node.js",
           "Express",
           "SQLite",
+          "JWT Authentication",
           "Flutter",
+          "Figma",
           "Power BI"
         ]
       }
     </script>
 
-    <!-- Fonts & Icons -->
+    <!-- Google Fonts: Kanit (weights 300-900) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap"
       rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
     />
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
