@@ -265,13 +265,20 @@ a.btn-outline-primary:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 0.55rem;
-  background: linear-gradient(135deg, var(--navy-900), var(--accent));
-  color: #ffffff;
-  font-size: 0.85rem;
-  font-weight: 800;
+  overflow: hidden;
+  background-color: #3d0000;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.brand-mark__badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .site-nav-link {

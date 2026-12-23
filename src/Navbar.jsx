@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import rsLogo from './assets/rs-logo.png';
 
 const NAV_LINKS = [
   ['about', 'About'],
@@ -60,7 +61,7 @@ function Navbar({ toggleTheme, theme }) {
             aria-label="Radwa Sengr - Back to top"
           >
             <span className="brand-mark__badge" aria-hidden="true">
-              RS
+              <img src={rsLogo} alt="" width="36" height="36" decoding="async" />
             </span>
             <span>Radwa Sengr</span>
           </a>
